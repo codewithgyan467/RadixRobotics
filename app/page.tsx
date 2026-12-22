@@ -27,6 +27,7 @@ import Footer from '@/app/components/Footer';
 import GSAPStackingFolders from '@/app/components/GSAPStackingFolders';
 import SchoolPortals from '@/app/components/SchoolPortals';
 import HeroRobot from '@/app/components/HeroRobot';
+import NesficHighlight from '@/app/components/NesficHighlight';
 
 export default function Page() {
 // Framer Motion Parallax setup using vh for responsive scaling
@@ -333,6 +334,9 @@ export default function Page() {
         </div>
       </div>
       </div>
+
+      {/* --- NESFIC 2026 QUALIFICATION HIGHLIGHT --- */}
+      <NesficHighlight />
 
       {/* --- SECTION 1: TRUST METRICS --- */}
       <TrustMetricsBar />
