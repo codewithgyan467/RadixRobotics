@@ -23,6 +23,7 @@ const KITS = [
   { label: "Arduino", href: "/kits/arduino" },
   { label: "ESP", href: "/kits/esp" },
   { label: "Raspberry Pi", href: "/kits/pi" },
+  { label: "Computer", href: "/kits/computer" },
 ] as const;
 type Row = HubData["progress"][number];
 

@@ -1,0 +1,149 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+// The Computer lab is one standalone page (docs/computer.html). Its simulations and lessons
+// contain no DOM or 3D code, so they are lifted out by their markers and run here.
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const html = readFileSync(path.join(process.cwd(), "docs", "computer.html"), "utf8");
+const source = html.slice(html.indexOf("/* SIM-START"), html.indexOf("/* LESSONS-END */"));
+const { SIM, LESSONS, HUNT } = new Function(
+  `const esc=s=>String(s).replace(/</g,'&lt;');${source};return {SIM,LESSONS,HUNT};`,
+)() as { SIM: any; LESSONS: any[]; HUNT: string[] };
+
+const run = (cells: unknown[]) => {
+  const cpu = SIM.cpuNew(cells);
+  for (let i = 0; i < 5000 && !cpu.halted; i++) SIM.cpuStep(cpu);
+  return cpu;
+};
+
+describe("computer lab simulations", () => {
+  it("compiles sums that give the same answer when the CPU runs them", () => {
+    for (const [sum, value] of [["3 + 4 * 2", 11], ["(1+2)*(3+4)", 21], ["20-3-4", 13], ["2*(3+(4-(5-1)))", 6]] as const) {
+      for (const optimise of [false, true]) expect(run(SIM.compile(sum, optimise).cells).out, sum).toEqual([value]);
+    }
+    for (const bad of ["", "2 +", "(1", "3 4", "x + 1"]) expect(SIM.compile(bad).ok, bad).toBe(false);
+  });
+
+  it("explains program mistakes instead of crashing", () => {
+    expect(SIM.assemble("SET 1\nJUMPP 2")).toMatchObject({ ok: false, line: 2 });
+    expect(SIM.assemble("LOAD nowhere")).toMatchObject({ ok: false, line: 1 });
+    expect(SIM.assemble("constructor: LOAD constructor").ok).toBe(true);
+    expect(run(SIM.assemble("SET 1").cells).error).toMatch(/HALT/);
+  });
+
+  it("finds the quickest route and copes with cut cables", () => {
+    expect(SIM.route("laptop", "web").ms).toBe(50);
+    expect(SIM.route("laptop", "web", ["r1-r2"]).path).toEqual(["laptop", "home", "r1", "r3", "r4", "web"]);
+    expect(SIM.route("laptop", "web", ["r2-r4", "r3-r4"])).toBeNull();
+  });
+
+  it("delivers every packet whole, even with loss", () => {
+    for (let seed = 1; seed < 20; seed++) {
+      const p = SIM.packetsNew("नमस्ते from class 7 😀"), rand = SIM.rng(seed);
+      for (let i = 0; i < 1000 && !p.done; i++) SIM.packetStep(p, { loss: 50, cut: [] }, rand);
+      expect(p.parts.map((_: string, i: number) => p.got[i]).join("")).toBe("नमस्ते from class 7 😀");
+    }
+  });
+
+  it("shares every turn out and finishes all the work", () => {
+    for (const cores of [1, 2, 3, 4]) for (const slice of [1, 2, 3, 4]) {
+      const s = SIM.schedNew({ cores, slice });
+      while (SIM.schedTick(s));
+      expect(s.log.flat().filter((t: number | null) => t !== null)).toHaveLength(20);
+    }
+  });
+
+  it("never fills RAM past its size", () => {
+    const m = SIM.memNew({ ram: 8, drive: "hdd" });
+    for (const a of SIM.APPS) { SIM.memOpen(m, a.id); expect(SIM.memUsed(m)).toBeLessThanOrEqual(8); }
+    expect(m.swapped.length).toBeGreaterThan(0);
+  });
+
+  it("moves out the app used longest ago, and charges for writing it", () => {
+    const m = SIM.memNew({ ram: 8, drive: "nvme" });
+    for (const id of ["browser", "music", "browser", "game"]) SIM.memOpen(m, id);
+    expect(m.swapped.map((a: { id: string }) => a.id)).toEqual(["music", "browser"]);
+    expect(m.last.out).toBeGreaterThan(0);
+    const roomy = SIM.memNew({ ram: 8, drive: "nvme" });
+    for (const id of ["browser", "music", "browser", "video"]) SIM.memOpen(roomy, id);
+    expect(roomy.swapped.map((a: { id: string }) => a.id)).toEqual(["music"]);
+  });
+
+  it("grows the packet window when all is well and shrinks it after a loss", () => {
+    const calm = SIM.packetsNew("x".repeat(48));
+    const sizes: number[] = [];
+    do { SIM.packetStep(calm, { loss: 0, cut: [] }, SIM.rng(1)); sizes.push(calm.last.batch.length); } while (!calm.done);
+    expect(sizes).toEqual([2, 4, 6]);
+    const bad = SIM.packetsNew("x".repeat(48));
+    SIM.packetStep(bad, { loss: 0, cut: [] }, SIM.rng(1));
+    expect(bad.win).toBe(4);
+    SIM.packetStep(bad, { loss: 100, cut: [] }, SIM.rng(1));
+    expect(bad.win).toBe(2);
+    expect(bad.ms).toBeGreaterThan(300);
+  });
+
+  it("keeps the address and data registers in step, and reports overflow", () => {
+    const cpu = SIM.cpuNew(SIM.assemble("LOAD a\nMUL a\nHALT\na: DATA 999").cells);
+    for (let i = 0; i < 3; i++) SIM.cpuStep(cpu);
+    expect(cpu).toMatchObject({ mar: 3, mdr: "999", acc: 999, overflow: false });
+    for (let i = 0; i < 3; i++) SIM.cpuStep(cpu);
+    expect(cpu).toMatchObject({ acc: (998001 << 16) >> 16, overflow: true });
+    expect(SIM.encode({ op: "LOAD", arg: 10 })).toBe("01 000A");
+  });
+
+  it("times a page load by distance, bandwidth and retries", () => {
+    const total = (o: object) => SIM.webPlan({ site: "school.example", https: true, server: true, ...o }).steps.reduce((s: number, x: { ms: number }) => s + x.ms, 0);
+    expect(total({ https: false })).toBe(total({}) - 100);
+    expect(total({ cached: true })).toBe(total({}) - 115);
+    expect(total({ link: "slow" })).toBeGreaterThan(total({ link: "fibre" }) + 2000);
+    expect(total({ server: false })).toBe(115 + 7000);
+  });
+});
+
+// How a student would meet every goal: options to set, buttons to press, then run to the end.
+type Move = { set?: Record<string, unknown>; press?: string[]; pick?: string[]; steps?: number; then?: (S: any) => void };
+const WAYS: Record<string, Move[]> = {
+  io: [{ steps: 20 }, { set: { job: "song" }, steps: 20 }],
+  bits: [{ press: ["bit6", "bit0"] }, { press: ["bit7", "bit6", "bit5", "bit4", "bit3", "bit2", "bit1", "bit0"] }, { press: ["bit3", "bit2", "bit0"] }],
+  gate: [{ steps: 4 }, { set: { gate: "XOR" }, steps: 4 }],
+  pc: [{ set: { explode: true }, steps: 8 }, { set: { hunt: true }, pick: HUNT }],
+  cpu: [{ set: { prog: "count" }, steps: 200 }, { set: { src: "SET 42\nOUT\nHALT" }, steps: 20 }],
+  ram: [{ steps: 4 }, { set: { ram: 16 }, steps: 4 }, { press: ["cut"] }],
+  boot: [{ steps: 20 }, { set: { ram: false }, steps: 20 }, { set: { drive: false }, steps: 20 }],
+  os: [{ steps: 40 }, { set: { cores: 4 }, steps: 40 }, { set: { slice: 4 }, steps: 40 }],
+  code: [{ set: { sum: "(1+2)*3" }, steps: 100 }, { set: { opt: true }, steps: 100 }],
+  web: [{ steps: 20 }, { steps: 20 }, { set: { server: false }, steps: 20 }],
+  packet: [{ set: { loss: 20 }, press: ["cut-r1-r2"], steps: 500 }],
+  lock: [{ steps: 9 }, { set: { https: true, msg: "Meet at 5" }, steps: 9 }],
+  learn: [{ steps: 60 }, { set: { data: "ring", hidden: 4 }, steps: 60 }, { set: { data: "wrong" }, steps: 60 }],
+  nn: [{ steps: 40, press: [], then: (S) => { S.after = ["pic-X"]; } }, { steps: 40, then: (S) => { S.px = S.px.map((_: number, i: number) => +(i >= 15)); } }],
+  chat: [{ steps: 24 }, { set: { temp: 0 }, steps: 24 }, { set: { text: "one two three one two four one two three. Red red blue red blue green." }, steps: 24 }],
+  trip: [{ steps: 20 }, { set: { q: "What is rain?" }, steps: 20 }],
+};
+
+describe("computer lab lessons", () => {
+  it("covers all five topics", () => {
+    expect(LESSONS).toHaveLength(16);
+    expect([...new Set(LESSONS.map((l) => l.track))]).toEqual(["fun", "hw", "sw", "net", "ai"]);
+  });
+
+  it.each(LESSONS.map((l) => [l.icon as string, l]))("%s: every goal can be met and every step has words", (icon, L) => {
+    for (const z of L.quiz) expect(z.o[z.a]).toBeTruthy();
+    const met = new Set<string>();
+    const fx = { send() {}, now() {}, goal: (id: string) => { expect(L.goals.map((g: string[]) => g[0])).toContain(id); met.add(id); } };
+    const show = (S: any) => { expect(L.note(S)).toBeTruthy(); expect(`${L.note(S)}${L.readout(S)}`).not.toMatch(/undefined|NaN/); L.controls(S); expect(L.view(S).scene).toBeTruthy(); };
+    for (const m of WAYS[icon]) {
+      const o = { ...L.defaults };
+      for (const [k, v] of Object.entries(m.set ?? {})) { o[k] = v; L.opt?.(o, k); }
+      const S = Object.assign({ o }, L.make(o));
+      show(S);
+      for (const k of Object.keys(m.set ?? {})) L.change?.(S, k, fx);
+      for (const p of m.press ?? []) { L.press(S, p, fx); show(S); }
+      for (const p of m.pick ?? []) { L.pick(S, p, fx); show(S); }
+      for (let i = 0; i < (m.steps ?? 0); i++) { const more = L.step(S, fx); show(S); if (!more) break; }
+      if (m.then) { m.then(S); for (const p of S.after ?? []) L.press(S, p, fx); L.check(S, fx); show(S); }
+    }
+    expect([...met].sort()).toEqual(L.goals.map((g: string[]) => g[0]).sort());
+  });
+});

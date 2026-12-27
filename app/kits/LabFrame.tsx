@@ -8,6 +8,7 @@ const LABS = [
   { key: "arduino", href: "/kits/arduino", label: "Arduino" },
   { key: "esp", href: "/kits/esp", label: "ESP" },
   { key: "pi", href: "/kits/pi", label: "Raspberry Pi" },
+  { key: "computer", href: "/kits/computer", label: "Computer" },
 ] as const;
 
 /** The cream top bar (Back + lab tabs) and the full-height iframe holding a lab page from docs/. */
@@ -18,12 +19,12 @@ export async function LabFrame({ active, src, title }: { active: (typeof LABS)[n
       <nav className={`${styles.nav} flex items-center justify-between gap-4 border-b border-[#CFC0A2] bg-[#EFE3CC] px-4 py-2`}>
         <Link
           href={backHref}
-          className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1E2B45]/70 transition-colors hover:text-[#1E2B45]"
+          className="flex shrink-0 items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1E2B45]/70 transition-colors hover:text-[#1E2B45]"
         >
           <ArrowLeft className="h-4 w-4" />
           Back
         </Link>
-        <div className="flex gap-1 rounded-lg border border-[#CFC0A2] bg-[#FBF6EC] p-0.5" aria-label="Labs">
+        <div className="flex min-w-0 gap-1 overflow-x-auto rounded-lg border border-[#CFC0A2] bg-[#FBF6EC] p-0.5" aria-label="Labs">
           {LABS.map((lab) => (
             <Link
               key={lab.key}
@@ -31,8 +32,8 @@ export async function LabFrame({ active, src, title }: { active: (typeof LABS)[n
               aria-current={lab.key === active ? "page" : undefined}
               className={
                 lab.key === active
-                  ? "rounded-md bg-[#1E2B45] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#F6EDDD]"
-                  : "rounded-md px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#1E2B45]/60 transition-colors hover:text-[#1E2B45]"
+                  ? "shrink-0 whitespace-nowrap rounded-md bg-[#1E2B45] px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#F6EDDD]"
+                  : "shrink-0 whitespace-nowrap rounded-md px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#1E2B45]/60 transition-colors hover:text-[#1E2B45]"
               }
             >
               {lab.label}

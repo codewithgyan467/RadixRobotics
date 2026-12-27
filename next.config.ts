@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
     "/kits/content": ["./docs/kits.html"],
     "/kits/arduino/content": ["./docs/arduino.html"],
     "/kits/esp/content": ["./docs/esp.html"],
+    "/kits/pi/content": ["./docs/pi.html"],
+    "/kits/computer/content": ["./docs/computer.html"],
   },
   typescript: {
     ignoreBuildErrors: true,
