@@ -501,6 +501,41 @@ button{cursor:pointer}
 .wfall b{text-align:right;font-variant-numeric:tabular-nums}
 .cmos{display:block;width:100%;max-width:340px;margin:4px auto 6px}
 .cmos text{font:700 11px "JetBrains Mono",Consolas,monospace;fill:#1E2B45}
+.tabs{gap:0}
+.tab{padding:8px 9px 10px;font-size:15px;letter-spacing:.06em}
+.tab[aria-selected="true"]::after{left:6px;right:6px}
+.slist{display:grid;gap:8px;margin-top:2px}
+.srow{border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--paper)}
+.srow b{display:block;font-size:13.5px;color:var(--teal);margin-bottom:2px}
+.srow span{display:block;font-size:14px;color:var(--ink-2);line-height:1.4}
+/* ---------- coding lessons ---------- */
+.ctl.cmd,.ctl.edit{padding:6px 10px;min-height:38px;gap:0;touch-action:manipulation}
+.ctl.cmd{font-family:var(--mono);font-size:12.5px;background:#FFFDF8;border-color:var(--teal);color:#155A5F}
+.ctl.cmd:hover{background:var(--teal);color:#fff}
+.ctl.edit{font-size:13px;color:var(--ink-2)}
+.inputsrow:has(.cmd){align-items:flex-end}
+.codewrap{flex:1 1 100%;min-width:0;font-weight:700}
+.codebox{display:grid;margin-top:4px;border:1.5px solid var(--line-2);border-radius:10px;background:#FFFDF8;overflow:auto hidden;scrollbar-width:thin}
+.codebox:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+.codebox pre,.codebox textarea{grid-area:1/1;margin:0;border:0;padding:8px 14px 8px 42px;font:500 14px/1.65 var(--mono);letter-spacing:0;white-space:pre;tab-size:4;font-variant-ligatures:none}
+.codebox pre{counter-reset:ln;min-width:max-content;min-height:calc(6*1.65em + 16px)}
+.codebox pre>span{display:block;position:relative;counter-increment:ln;margin:0 -14px 0 -42px;padding:0 14px 0 42px}
+.codebox pre>span::before{content:counter(ln);position:absolute;left:0;width:30px;text-align:right;color:var(--muted);font-size:12px}
+.codebox pre>.now{background:#FFDCC0;box-shadow:inset 4px 0 0 var(--orange)}
+.codebox pre>.bad{background:#FBDAD6;box-shadow:inset 4px 0 0 var(--plus)}
+.codebox textarea{position:relative;width:100%;height:100%;resize:none;overflow:hidden;background:none;color:transparent;caret-color:var(--ink);outline:none}
+.codebox textarea::selection{background:rgba(31,122,128,.28)}
+.codebox pre i{font-style:normal}
+.codebox .k{color:#A32F6E;font-weight:700}.codebox .c{color:#155A5F;font-weight:700}.codebox .s{color:#8A4B00}.codebox .n{color:#2059B5}.codebox .h{color:var(--muted)}
+.board{display:none;grid-template-columns:repeat(7,1fr);gap:3px;width:min(100%,300px);margin:0 auto}
+.board.edit,.no3d .board{display:grid}
+.sq{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:5px;background:var(--paper);padding:0;font-size:17px;line-height:1;color:var(--ink)}
+.sq.wall{background:#9C4F34;border-color:#9C4F34}.sq.gem{color:#6E3FE0}.sq.flag{color:var(--orange-ink)}.sq.robot{background:var(--ink);color:#fff}
+.board.edit .sq:hover{border-color:var(--ink)}
+.yay{padding:8px 12px;border-radius:10px;background:var(--good-soft);border:1.5px solid var(--good);font-weight:700}
+.spy.scr,.spy.scr small{color:#9FE8C4}
+@media (any-pointer:coarse){.ctl.cmd,.ctl.edit{min-height:44px}.codebox pre,.codebox textarea{font-size:16px}}
+@media (min-width:1600px) and (any-pointer:coarse),(min-width:2400px){.codebox pre,.codebox textarea{font-size:17px}.ctl.cmd,.ctl.edit{font-size:15px}}
 </style>
 </head>
 <body>
@@ -510,6 +545,7 @@ button{cursor:pointer}
     <button class="rbtn" data-go="words" aria-pressed="false" aria-label="Key words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9 5l5 14M5.8 14h6.4"/><path d="M20 12v7"/><circle cx="17.5" cy="15.5" r="2.6"/></svg><span class="rtip">Key words</span></button>
     <button class="rbtn" data-go="goals" aria-pressed="false" aria-label="Goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span class="rtip">Goals</span></button>
     <button class="rbtn" data-go="quiz" aria-pressed="false" aria-label="Quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.8h.01"/></svg><span class="rtip">Quiz</span></button>
+    <button class="rbtn" data-go="simple" aria-pressed="false" aria-label="Simple Explanation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2V18h6v-1.3c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/></svg><span class="rtip">Simple Explanation</span></button>
     <span class="sep" aria-hidden="true"></span>
     <button class="rbtn" data-go="run" aria-label="Run or pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg><span class="rtip">Run or pause</span></button>
     <button class="rbtn" data-go="reference" aria-label="Quick reference"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="rtip">Quick reference</span></button>
@@ -526,7 +562,7 @@ button{cursor:pointer}
         <svg class="mark" viewBox="0 0 64 40" aria-hidden="true"><rect x="3" y="3" width="58" height="34" rx="17" fill="none" stroke="#1E2B45" stroke-width="5"/><path d="M16 20h12" stroke="#1E2B45" stroke-width="5" stroke-linecap="round"/><path d="M42 14v12M36 20h12" stroke="#8B6CF6" stroke-width="5" stroke-linecap="round"/></svg>
         <div>
           <h1><b>Radix</b> Computer Lab</h1>
-          <p>Hardware<i>·</i>Software<i>·</i>AI</p>
+          <p>Hardware<i>·</i>Software<i>·</i>AI<i>·</i>Coding</p>
         </div>
         <nav class="apptabs" aria-label="Labs">
           <a href="/kits" target="_top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 12h18"/></svg>Starter Kit</a>
@@ -540,7 +576,7 @@ button{cursor:pointer}
         <div class="progcard">
           <svg viewBox="0 0 24 24" fill="none" stroke="#1E2B45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>
           <span class="lbl">Lessons done</span>
-          <span class="progrow"><span class="pbar"><span id="pbar"></span></span><span id="count">0/16</span></span>
+          <span class="progrow"><span class="pbar"><span id="pbar"></span></span><span id="count">0/23</span></span>
         </div>
         <div class="clock" aria-hidden="true"><span id="cdate"></span><span id="ctime"></span></div>
       </div>
@@ -590,11 +626,13 @@ button{cursor:pointer}
         <button class="tab" role="tab" id="tab-words" aria-controls="tp-words" aria-selected="false" tabindex="-1">Key words</button>
         <button class="tab" role="tab" id="tab-goals" aria-controls="tp-goals" aria-selected="false" tabindex="-1">Goals<span id="gcount"></span></button>
         <button class="tab" role="tab" id="tab-quiz" aria-controls="tp-quiz" aria-selected="false" tabindex="-1">Quiz</button>
+        <button class="tab" role="tab" id="tab-simple" aria-controls="tp-simple" aria-selected="false" tabindex="-1">Simple Explain</button>
       </div>
       <div class="tabpanel" role="tabpanel" id="tp-overview" aria-labelledby="tab-overview"></div>
       <div class="tabpanel" role="tabpanel" id="tp-words" aria-labelledby="tab-words" hidden></div>
       <div class="tabpanel" role="tabpanel" id="tp-goals" aria-labelledby="tab-goals" hidden></div>
       <div class="tabpanel" role="tabpanel" id="tp-quiz" aria-labelledby="tab-quiz" hidden></div>
+      <div class="tabpanel" role="tabpanel" id="tp-simple" aria-labelledby="tab-simple" hidden></div>
     </aside>
 
     <section class="strip" aria-label="Lessons">
@@ -632,6 +670,11 @@ button{cursor:pointer}
       <div class="rcard"><h3>Kinds of network</h3><table class="rtable"><tbody>
         <tr><td>PAN</td><td>a few metres: Bluetooth</td></tr><tr><td>LAN</td><td>one home or school</td></tr><tr><td>WAN</td><td>cities and countries</td></tr><tr><td>Internet</td><td>networks joined together</td></tr></tbody></table></div>
       <div class="rcard"><h3>Using AI well</h3><ul><li>Check important facts somewhere you trust.</li><li>Never paste in passwords, addresses or other people’s details.</li><li>Say when AI helped with your work.</li><li>Ask who might be missing from its training data.</li></ul></div>
+      <div class="rcard"><h3>Robot commands</h3><table class="rtable"><tbody>
+        <tr><td class="c">forward(3)</td><td>move 3 squares</td></tr><tr><td class="c">left() right()</td><td>turn on the spot</td></tr><tr><td class="c">pick()</td><td>pick up a gem</td></tr><tr><td class="c">print("Hi")</td><td>show on the screen</td></tr><tr><td class="c">wall_ahead()</td><td>is a wall in front?</td></tr><tr><td class="c">on_gem()</td><td>is there a gem here?</td></tr><tr><td class="c">at_flag()</td><td>is this the flag?</td></tr></tbody></table>
+        <p>The robot commands belong to this lab. Everything else is ordinary Python.</p></div>
+      <div class="rcard"><h3>Python words</h3><table class="rtable"><tbody>
+        <tr><td class="c">x = 5</td><td>store 5 in x</td></tr><tr><td class="c">x == 5</td><td>is x equal to 5?</td></tr><tr><td class="c">for i in range(4):</td><td>repeat 4 times</td></tr><tr><td class="c">while x &lt; 9:</td><td>repeat while True</td></tr><tr><td class="c">if … elif … else:</td><td>choose</td></tr><tr><td class="c">def hop():</td><td>make a command</td></tr><tr><td class="c"># note</td><td>ignored by Python</td></tr></tbody></table></div>
     </div>
   </div>
 </aside>
@@ -656,6 +699,13 @@ const ICONS={
  nn:`<path d="M10 14l14-6M10 14l14 16M10 34l14-26M10 34l14 6M24 8l14 16M24 24l14 0M24 40l14-16M10 14l14 10M10 34l14-10" stroke="#B9A67C" stroke-width="1.8"/>${[[10,14],[10,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.6" fill="#1E2B45"/>`).join('')}${[8,24,40].map(y=>`<circle cx="24" cy="${y}" r="4.6" fill="#1F7A80"/>`).join('')}<circle cx="38" cy="24" r="5.4" fill="#FF6A13"/>`,
  chat:`<path d="M6 9h36a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H22l-9 8v-8H6a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z" fill="#1E2B45"/><rect x="10" y="16" width="10" height="4" rx="2" fill="#F6EDDD"/><rect x="23" y="16" width="14" height="4" rx="2" fill="#F6EDDD"/><rect x="10" y="24" width="14" height="4" rx="2" fill="#F6EDDD"/><rect x="27" y="24" width="8" height="4" rx="2" fill="#FF6A13"/>`,
  trip:`<path d="M8 38c0-14 32-6 32-22" fill="none" stroke="#1E2B45" stroke-width="2.8" stroke-dasharray="5 4" stroke-linecap="round"/><circle cx="8" cy="39" r="5" fill="#1F7A80"/><path d="M40 20c-5-6-7-8-7-11a7 7 0 0 1 14 0c0 3-2 5-7 11z" fill="#FF6A13"/><circle cx="40" cy="9" r="2.6" fill="#F6EDDD"/>`,
+ seq:`${[9,20,31].map((y,i)=>`<rect x="5" y="${y}" width="${[24,18,24][i]}" height="8" rx="3" fill="${['#1E2B45','#1F7A80','#1E2B45'][i]}"/>`).join('')}<path d="M38 9v26M32 30l6 7 6-7" fill="none" stroke="#FF6A13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+ vars:`<path d="M7 20h34v20a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z" fill="#1F7A80"/><path d="M4 14h40v7H4z" fill="#1E2B45"/><text x="24" y="37" text-anchor="middle" font-family="monospace" font-weight="700" font-size="14" fill="#F6EDDD">x=4</text><path d="M24 2v8M20 7l4 4 4-4" fill="none" stroke="#FF6A13" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+ loops:`<path d="M39 17A17 17 0 0 0 9 18M9 31a17 17 0 0 0 30-1" fill="none" stroke="#1E2B45" stroke-width="4" stroke-linecap="round"/><path d="M41 7v11H30M7 41V30h11" fill="none" stroke="#FF6A13" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+ ifs:`<path d="M24 5 38 17 24 29 10 17z" fill="#1F7A80"/><text x="24" y="22" text-anchor="middle" font-family="monospace" font-weight="700" font-size="14" fill="#F6EDDD">?</text><path d="M10 17H6v18M38 17h4v18" fill="none" stroke="#1E2B45" stroke-width="2.6"/><circle cx="6.5" cy="39" r="4.5" fill="#2E8B57"/><circle cx="41.5" cy="39" r="4.5" fill="#D7372A"/>`,
+ funcs:`<rect x="5" y="9" width="38" height="30" rx="5" fill="#1E2B45"/><text x="24" y="30" text-anchor="middle" font-family="monospace" font-weight="700" font-size="17" fill="#F6EDDD">f<tspan fill="#FF6A13">( )</tspan></text>`,
+ debug:`<path d="M12 14l6 6M36 14l-6 6M7 27h9M32 27h9M11 40l6-6M37 40l-6-6" stroke="#1E2B45" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="24" cy="28" rx="10" ry="13" fill="#D7372A"/><path d="M24 17v24" stroke="#1E2B45" stroke-width="2.2"/><path d="M16 14a8 8 0 0 1 16 0z" fill="#1E2B45"/>`,
+ build:`${[0,1,2].flatMap(y=>[0,1,2].map(x=>`<rect x="${5+x*13}" y="${5+y*13}" width="12" height="12" rx="2.5" fill="${['#1E2B45','#E4D3AF','#E4D3AF','#E4D3AF','#8B5CF6','#1E2B45','#1E2B45','#E4D3AF','#FF6A13'][y*3+x]}"/>`)).join('')}`,
 };
 
 /* SIM-START: every simulation in this lab, with no DOM or 3D code, so tests can run it on its own. */
@@ -921,7 +971,177 @@ function nextWords(m,ctx,temp){const l=ctx.length,c=(l>1&&m.two.get(ctx[l-2]+' '
   const pw=e.map(x=>Math.pow(x.n/max,1/temp)),t=pw.reduce((s,v)=>s+v,0);return e.map((x,i)=>({w:x.w,p:pw[i]/t})).sort((a,b)=>b.p-a.p);}
 function sample(list,rand){let r=rand();for(const x of list){r-=x.p;if(r<0)return x.w;}return list[0].w;}
 
-return{rng,bin,hex,GATES,CELLS,OPS,cellText,encode,assemble,cpuNew,cpuStep,compile,bootPlan,DRIVES,LATENCY,DIRTY,APPS,OS_GB,memNew,memUsed,memOpen,memPowerCut,TASKS,schedNew,schedTick,schedStats,TURN_MS,LINKS,linkId,CUTTABLE,route,SITES,SPEEDS,webPlan,packetsNew,packetStep,
+/* ----- a small Python: enough of the real language to drive a robot round a board -----
+   pyParse turns text into a tree. botNew sets up a robot, and botStep runs one line at a time. */
+const PY_WORDS=['for','in','while','if','elif','else','def','return','and','or','not','True','False','break','continue','pass'];
+const PY_FNS={forward:[0,1],left:[0,0],right:[0,0],pick:[0,0],wall_ahead:[0,0],on_gem:[0,0],at_flag:[0,0],print:[0,9],str:[1,1],int:[1,1],len:[1,1],abs:[1,1],range:[1,3]};
+const PY_LIMIT=400;
+const pyErr=(line,msg)=>Object.assign(new Error(msg),{py:true,line});
+const pyShow=v=>v===true?'True':v===false?'False':v===null?'None':String(v);
+const pyTrue=v=>!(v===false||v===0||v===''||v===null);
+function near(word,list){ // the closest known word, for spelling mistakes
+  const far=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q;}return p[b.length];};
+  const w=word.toLowerCase().slice(0,30),best=list.map(k=>[far(w,k.toLowerCase()),k]).sort((a,b)=>a[0]-b[0])[0];return best&&best[0]<=(w.length>4?2:1)?best[1]:null;}
+function pyTokens(text,line){
+  const out=[],re=/\s*(?:(#.*)|(\d+(?:\.\d+)?)|("[^"]*"|'[^']*')|([\p{L}_][\p{L}\p{M}\p{N}_]*)|(\*\*|\/\/|==|!=|<=|>=|\+=|-=|\*=|[-+*\/%<>=():,])|(\S))/uy;let m;
+  text=text.replace(/[“”]/g,'"').replace(/[‘’]/g,"'"); // tablets like to type curly quotes
+  while((m=re.exec(text))){const [,hash,num,str,word,op,odd]=m;if(hash)break;
+    if(num){if(num.includes('.'))throw pyErr(line,'This lab uses whole numbers only, so no decimal points.');if(num.length>9)throw pyErr(line,'That number is too big for this lab.');out.push({k:'num',v:+num});}
+    else if(str)out.push({k:'str',v:str.slice(1,-1)});else if(word)out.push({k:PY_WORDS.includes(word)?'key':'name',v:word});else if(op)out.push({k:'op',v:op});
+    else throw pyErr(line,odd==='"'||odd==="'"?'This text starts with a quote mark but never ends with one.':`I don’t know what “${odd}” means here.`);}
+  return out;}
+function pyParse(src){
+  const uses=new Set(),made=new Set();
+  try{
+    const rows=[];src.split(/\r?\n/).forEach((raw,i)=>{const t=pyTokens(raw,i+1);if(t.length)rows.push({t,line:i+1,dent:/^\s*/.exec(raw)[0].replace(/\t/g,'    ').length,text:raw.trim()});});
+    if(!rows.length)return{ok:false,line:0,error:'Your program is empty. Tap a command to add the first line.',uses,lines:0};
+    let at=0,deep=0;
+    const sentence=row=>{ // reads one line, token by token
+      let i=0;const {t,line}=row,peek=v=>t[i]&&t[i].k!=='str'&&t[i].v===v,take=v=>peek(v)&&!!++i,show=()=>t[i]?`“${pyShow(t[i].v)}”`:'the end of the line';
+      const need=(v,msg)=>{if(!take(v))throw pyErr(line,msg);};
+      const name=what=>{const w=t[i];if(!w||w.k!=='name')throw pyErr(line,w&&w.k==='key'?`“${w.v}” is a special Python word. Choose another name.`:`${what} needs a name here.`);if(Object.hasOwn(PY_FNS,w.v))throw pyErr(line,`“${w.v}” is already a command. Choose another name.`);i++;return w.v;};
+      const args=()=>{const a=[];if(take(')'))return a;do{a.push(expr());}while(take(','));need(')','A bracket is opened here but never closed. Add “)”.');return a;};
+      const atom=()=>{const w=t[i];if(!w)throw pyErr(line,'This line stops too early. Something is missing at the end.');
+        if(w.k==='num'||w.k==='str'){i++;return{k:'val',v:w.v};}
+        if(take('True'))return{k:'val',v:true};if(take('False'))return{k:'val',v:false};
+        if(take('(')){const e=expr();need(')','A bracket is opened here but never closed. Add “)”.');return e;}
+        if(w.k==='name'){i++;if(take('('))return{k:'call',name:w.v,args:args(),line};return{k:'name',v:w.v,line};}
+        throw pyErr(line,`I didn’t expect ${show()} here.`);};
+      const unary=()=>{if(++deep>60)throw pyErr(line,'This line is too complicated. Split it into smaller steps.');const r=take('-')?{k:'neg',a:unary(),line}:atom();deep--;return r;};
+      const chain=(next,ops)=>()=>{let a=next();while(t[i]&&t[i].k==='op'&&ops.includes(t[i].v)){const op=t[i++].v;if(op==='/')throw pyErr(line,'Use // to divide here. It gives a whole number.');if(op==='**')throw pyErr(line,'This lab doesn’t have **. Use * to multiply.');a={k:'bin',op,a,b:next(),line};}return a;};
+      const times=chain(unary,['*','//','%','/','**']),plus=chain(times,['+','-']);
+      const cmp=()=>{const a=plus(),ops=['==','!=','<','>','<=','>='];if(!t[i]||t[i].k!=='op'||!ops.includes(t[i].v))return a;const r={k:'bin',op:t[i++].v,a,b:plus(),line};
+        if(t[i]&&t[i].k==='op'&&ops.includes(t[i].v))throw pyErr(line,'Compare two things at a time, and join them with “and”.');return r;};
+      const not=()=>{if(!take('not'))return cmp();if(++deep>60)throw pyErr(line,'This line is too complicated. Split it into smaller steps.');const a=not();deep--;return{k:'not',a};};
+      const both=()=>{let a=not();while(take('and'))a={k:'and',a,b:not()};return a;};
+      function expr(){if(++deep>60)throw pyErr(line,'This line is too complicated. Split it into smaller steps.');let a=both();while(take('or'))a={k:'or',a,b:both()};deep--;return a;}
+      const end=()=>{if(i<t.length){if(peek('='))throw pyErr(line,'One “=” stores a value. To compare two things, use “==”.');throw pyErr(line,`I didn’t expect ${show()} here.`);}};
+      const colon=w=>{if(peek('='))throw pyErr(line,'One “=” stores a value. To compare two things, use “==”.');if(i>=t.length)throw pyErr(line,`A line that starts with “${w}” must end with a colon “:”.`);need(':',`I expected a colon “:” but found ${show()}.`);if(i<t.length)throw pyErr(line,'Start a new, indented line after the colon.');};
+      const first=t[0];
+      if(first.k==='key'&&!['True','False','not'].includes(first.v)){i++;const w=first.v;
+        if(w==='for'){const v=name('“for”');need('in',`Write it like this: for ${v} in range(4):`);need('range',`Write it like this: for ${v} in range(4):`);need('(','range needs brackets, like range(4).');const a=args();if(a.length<1||a.length>3)throw pyErr(line,'range needs a number, like range(4).');colon('for');return{k:'for',v,args:a,line,opens:true};}
+        if(w==='while'||w==='if'||w==='elif'){if(i>=t.length||peek(':'))throw pyErr(line,`“${w}” needs a question, like: ${w} wall_ahead():`);const c=expr();colon(w);return{k:w,c,line,opens:true,text:row.text.replace(/\s*#.*$/,'').replace(/:$/,'')};}
+        if(w==='else'){if(peek('if'))throw pyErr(line,'In Python, “else if” is written “elif”.');colon('else');return{k:'else',line,opens:true};}
+        if(w==='def'){const v=name('“def”');need('(',`Add brackets after the name: def ${v}():`);const ps=[];if(!take(')')){do{ps.push(name('The function'));}while(take(','));need(')','A bracket is opened here but never closed. Add “)”.');}colon('def');made.add(v);return{k:'def',v,ps,line,opens:true};}
+        if(w==='return'){const e=i<t.length?expr():null;end();return{k:'return',e,line};}
+        if(w==='break'||w==='continue'||w==='pass'){end();return{k:w,line};}
+        throw pyErr(line,`A line can’t start with “${w}”.`);}
+      if(first.k==='name'&&t[1]&&t[1].k==='op'&&['=','+=','-=','*='].includes(t[1].v)){const v=name('This line'),op=t[i++].v;let e=expr();end();if(op!=='=')e={k:'bin',op:op[0],a:{k:'name',v,line},b:e,line};return{k:'set',v,e,line};}
+      const e=expr();
+      if(e.k==='name'&&i<t.length){const g=near(e.v,PY_WORDS);if(g)throw pyErr(line,`I don’t know “${e.v}”. Did you mean “${g}”?`);}
+      if(e.k==='name'&&(i>=t.length)&&(Object.hasOwn(PY_FNS,e.v)||made.has(e.v)))throw pyErr(line,`Add brackets to use a command: ${e.v}()`);
+      end();return{k:'do',e,line};};
+    const block=(dent,inLoop,inDef)=>{const list=[];
+      while(at<rows.length&&rows[at].dent>=dent){const row=rows[at];if(row.dent>dent)throw pyErr(row.line,'This line is pushed in too far. It should line up with the one above.');
+        deep=0;const s=sentence(row);at++;uses.add(s.k);
+        if((s.k==='break'||s.k==='continue')&&!inLoop)throw pyErr(s.line,`“${s.k}” only works inside a loop.`);
+        if(s.k==='return'&&!inDef)throw pyErr(s.line,'“return” only works inside a function.');
+        if(s.k==='elif'||s.k==='else'){const p=list[list.length-1];if(!p||p.k!=='if'||p.closed)throw pyErr(s.line,`This “${s.k}” has no “if” above it. Line it up with its “if”.`);}
+        if(s.opens){if(at>=rows.length||rows[at].dent<=dent)throw pyErr(s.line,'Nothing is indented under this line. Add an indented line below it.');
+          s.body=block(rows[at].dent,s.k==='def'?false:inLoop||s.k==='for'||s.k==='while',inDef||s.k==='def');
+          if(at<rows.length&&rows[at].dent>dent)throw pyErr(rows[at].line,'This line doesn’t line up with any line above it.');}
+        if(s.k==='elif'||s.k==='else'){const p=list[list.length-1];p.arms.push(s);if(s.k==='else')p.closed=true;}
+        else{if(s.k==='if')s.arms=[s];if(s.k==='def')s.own=setIn(s.body);list.push(s);}}
+      return list;};
+    const setIn=list=>new Set(list.flatMap(s=>[...(s.k==='set'||s.k==='for'?[s.v]:[]),...(s.k==='if'?s.arms.flatMap(a=>[...setIn(a.body)]):s.body&&s.k!=='def'?[...setIn(s.body)]:[])]));
+    if(rows[0].dent)throw pyErr(rows[0].line,'The first line should start at the left edge.');
+    const body=block(0,false,false);
+    return{ok:true,body,uses,made,lines:rows.length};
+  }catch(e){return{ok:false,line:e.py?e.line:1,error:e.py?e.message:'That is too complicated for this small lab. Try something shorter.',uses,lines:0};}}
+
+/* ----- the robot's board: 7 by 5 squares. R start (facing right), F flag, * gem, # wall ----- */
+const BOT_W=7,BOT_H=5,FACING=[[1,0],[0,1],[-1,0],[0,-1]];
+function mapSet(map,x,y,ch){const g=map.map(r=>[...r]);if(g[y][x]==='R')return map;
+  if(ch==='R'||ch==='F')g.forEach(r=>r.forEach((c,i)=>{if(c===ch)r[i]='.';}));g[y][x]=ch;return g.map(r=>r.join(''));}
+function botNew(prog,map){
+  const b={x:0,y:0,turn:0,flag:null,walls:new Set(),gems:new Set(),got:0,total:0,out:[],vars:new Map(),frames:[],fns:new Map(),calls:[],asked:new Set(),steps:0,marks:0,line:0,say:'',changed:null,bump:false,done:false,win:false,error:null,trail:[],prog};
+  map.forEach((r,y)=>[...r].forEach((c,x)=>{const k=x+','+y;if(c==='#')b.walls.add(k);if(c==='*')b.gems.add(k);if(c==='F')b.flag=k;if(c==='R'){b.x=x;b.y=y;}}));
+  b.total=b.gems.size;b.trail.push(b.x+','+b.y);b.run=prog&&prog.ok?pyBlock(b,prog.body):null;return b;}
+const botAhead=b=>{const [dx,dy]=FACING[((b.turn%4)+4)%4];return[b.x+dx,b.y+dy];};
+const botWall=(b,[x,y])=>x<0||y<0||x>=BOT_W||y>=BOT_H||b.walls.has(x+','+y);
+function* pyMark(b,line,say){b.marks++;b.line=line;b.say=say;yield;}
+function* pyBlock(b,list){for(const s of list){const r=yield* pyRun(b,s);if(r)return r;}return null;}
+const pyScope=b=>b.frames.length?b.frames[b.frames.length-1].vars:b.vars;
+const pyPut=(b,k,v)=>{pyScope(b).set(k,v);b.changed=k;};
+function* pyRun(b,s){const line=s.line;
+  switch(s.k){
+    case'pass':yield* pyMark(b,line,'“pass” means do nothing.');return null;
+    case'break':yield* pyMark(b,line,'Leave the loop now.');return'break';
+    case'continue':yield* pyMark(b,line,'Skip to the next time round the loop.');return'continue';
+    case'set':{const v=yield* pyEval(b,s.e);pyPut(b,s.v,v);yield* pyMark(b,line,`${s.v} is now ${pyShow(v)}.`);return null;}
+    case'do':{const n=b.marks;yield* pyEval(b,s.e);if(b.marks===n)yield* pyMark(b,line,'This works out a value, but does nothing with it.');return null;}
+    case'return':{const v=s.e?yield* pyEval(b,s.e):null;yield* pyMark(b,line,s.e?`Send back ${pyShow(v)}.`:'Go back to where the function was used.');return{ret:v};}
+    case'def':b.fns.set(s.v,s);yield* pyMark(b,line,`Remember how to ${s.v}(). Nothing runs until it is used.`);return null;
+    case'if':for(const a of s.arms){if(a.k==='else'){yield* pyMark(b,a.line,'None of the answers was True, so do the “else” lines.');return yield* pyBlock(b,a.body);}
+        const v=pyTrue(yield* pyEval(b,a.c));b.asked.add(v);yield* pyMark(b,a.line,`“${a.text}” is ${v?'True, so do the lines under it.':'False, so skip the lines under it.'}`);if(v)return yield* pyBlock(b,a.body);}
+      return null;
+    case'for':{const a=[];for(const x of s.args){const v=yield* pyEval(b,x);if(typeof v!=='number')throw pyErr(line,'range needs a number, like range(4).');a.push(v);}
+      const [from,to,by]=a.length===1?[0,a[0],1]:[a[0],a[1],a[2]??1];if(!by)throw pyErr(line,'range can’t count in steps of 0.');const count=Math.max(0,Math.ceil((to-from)/by));
+      if(!count)yield* pyMark(b,line,'The loop runs 0 times, so skip it.');
+      for(let i=0;i<count;i++){pyPut(b,s.v,from+i*by);yield* pyMark(b,line,`Loop: time ${i+1} of ${count}. ${s.v} is ${from+i*by}.`);const r=yield* pyBlock(b,s.body);if(r==='break')break;if(r&&r!=='continue')return r;}
+      return null;}
+    case'while':{const seen=new Set();for(;;){const v=pyTrue(yield* pyEval(b,s.c));yield* pyMark(b,line,`“${s.text}” is ${v?'True, so go round again.':'False, so the loop ends.'}`);if(!v)return null;
+        /* Nothing here is random, so the same situation twice means the loop can never end. */
+        const now=JSON.stringify([b.x,b.y,((b.turn%4)+4)%4,b.gems.size,[...b.vars],[...pyScope(b)]]);if(seen.has(now))throw pyErr(line,'This loop would go on for ever: everything is the same as it was before. Something inside it has to change.');seen.add(now);
+        const r=yield* pyBlock(b,s.body);if(r==='break')return null;if(r&&r!=='continue')return r;}}
+  }}
+function* pyEval(b,n){
+  switch(n.k){
+    case'val':return n.v;
+    case'name':{const f=b.frames[b.frames.length-1];if(f&&f.vars.has(n.v))return f.vars.get(n.v);
+      if(f&&f.own.has(n.v))throw pyErr(n.line,`“${n.v}” is changed inside this function, so it needs a value inside it first. Try passing it in the brackets.`);if(b.vars.has(n.v))return b.vars.get(n.v);
+      if(Object.hasOwn(PY_FNS,n.v)||b.fns.has(n.v))throw pyErr(n.line,`Add brackets to use a command: ${n.v}()`);
+      const g=near(n.v,[...b.vars.keys(),...(f?f.vars.keys():[]),'True','False']);throw pyErr(n.line,`Nothing is called “${n.v}” yet. ${g?`Did you mean “${g}”?`:`Make it first, like ${n.v} = 3. If it is text, put it in quotes.`}`);}
+    case'neg':{const v=yield* pyEval(b,n.a);if(typeof v!=='number')throw pyErr(n.line,'Only a number can have a minus sign.');return -v||0;}
+    case'not':return !pyTrue(yield* pyEval(b,n.a));
+    case'and':{const v=yield* pyEval(b,n.a);return pyTrue(v)?yield* pyEval(b,n.b):v;}
+    case'or':{const v=yield* pyEval(b,n.a);return pyTrue(v)?v:yield* pyEval(b,n.b);}
+    case'bin':return pyMath(n,yield* pyEval(b,n.a),yield* pyEval(b,n.b));
+    case'call':{const a=[];for(const x of n.args)a.push(yield* pyEval(b,x));return yield* pyCall(b,n,a);}
+  }}
+function pyMath(n,p,q){const {op,line}=n,num=typeof p==='number'&&typeof q==='number',str=typeof p==='string'&&typeof q==='string';
+  if(op==='==')return p===q;if(op==='!=')return p!==q;
+  if(p===null||q===null)throw pyErr(line,'One side of this has no value. Did the function forget to “return” something?');
+  if(!num&&!str)throw pyErr(line,op==='+'?'You can’t add text and a number. Turn the number into text with str().':`“${op}” can’t mix text and numbers.`);
+  if(op==='<')return p<q;if(op==='>')return p>q;if(op==='<=')return p<=q;if(op==='>=')return p>=q;
+  if(op==='+'&&str){if(p.length+q.length>300)throw pyErr(line,'That text has grown too long for this lab.');return p+q;}
+  if(!num)throw pyErr(line,`“${op}” only works with numbers here.`);
+  if((op==='//'||op==='%')&&q===0)throw pyErr(line,'Nothing can be divided by 0.');
+  const v=op==='+'?p+q:op==='-'?p-q:op==='*'?p*q:op==='//'?Math.floor(p/q):p-q*Math.floor(p/q);
+  if(Math.abs(v)>1e12)throw pyErr(line,'That number has grown too big for this lab.');return v||0;}
+function* pyCall(b,n,a){const {name,line}=n,f=b.fns.get(name);
+  if(f){if(a.length!==f.ps.length)throw pyErr(line,`${name}() needs ${f.ps.length} value${f.ps.length===1?'':'s'} in its brackets, but got ${a.length}.`);
+    if(b.frames.length>=20)throw pyErr(line,`${name}() keeps using itself and never stops.`);
+    b.calls.push([name,...a]);yield* pyMark(b,line,`Run ${name}(${a.map(pyShow).join(', ')}). Jump to line ${f.line}.`);
+    b.frames.push({name,own:f.own,vars:new Map(f.ps.map((p,i)=>[p,a[i]]))});const r=yield* pyBlock(b,f.body);b.frames.pop();return r&&typeof r==='object'?r.ret:null;}
+  if(!Object.hasOwn(PY_FNS,name)){if(b.prog.made.has(name))throw pyErr(line,`${name}() is used before it is made. Move its “def” higher up.`);
+    const g=near(name,[...Object.keys(PY_FNS),...b.fns.keys()]);throw pyErr(line,`I don’t know the command ${name}(). ${g?`Did you mean ${g}()?`:'Check the spelling, or make it with “def”.'}`);}
+  const [lo,hi]=PY_FNS[name];if(a.length<lo||a.length>hi)throw pyErr(line,hi===0?`${name}() takes nothing in its brackets.`:lo===hi?`${name}() needs ${lo} value in its brackets.`:`${name}() has too many values in its brackets.`);
+  const v=a[0];
+  switch(name){
+    case'forward':{const k=a.length?v:1;if(typeof k!=='number'||k<0)throw pyErr(line,'forward() needs a number of squares, like forward(3).');if(!k)yield* pyMark(b,line,'Move 0 squares, so stay here.');
+      for(let i=0;i<k;i++){const to=botAhead(b);if(botWall(b,to)){b.bump=true;throw pyErr(line,'Bump! There is a wall in the way, so the robot stopped.');}[b.x,b.y]=to;b.trail.push(to.join());yield* pyMark(b,line,k>1?`Move forward: ${i+1} of ${k}.`:'Move forward one square.');}return null;}
+    case'left':b.turn--;yield* pyMark(b,line,'Turn left on the spot.');return null;
+    case'right':b.turn++;yield* pyMark(b,line,'Turn right on the spot.');return null;
+    case'pick':{const k=b.x+','+b.y;if(!b.gems.delete(k))throw pyErr(line,'There is no gem on this square to pick up.');b.got++;yield* pyMark(b,line,'Pick up the gem.');return null;}
+    case'wall_ahead':return botWall(b,botAhead(b));
+    case'on_gem':return b.gems.has(b.x+','+b.y);
+    case'at_flag':return b.flag===b.x+','+b.y;
+    case'print':{const t=a.map(pyShow).join(' ');b.out.push(t);yield* pyMark(b,line,`Show “${t}” on the screen.`);return null;}
+    case'str':return pyShow(v);
+    case'len':if(typeof v!=='string')throw pyErr(line,'len() counts the letters in some text.');return[...v].length;
+    case'abs':if(typeof v!=='number')throw pyErr(line,'abs() needs a number.');return Math.abs(v);
+    case'int':if(typeof v==='number')return v;if(typeof v==='string'&&/^\s*-?\d{1,9}\s*$/.test(v))return +v;throw pyErr(line,'int() needs text that looks like a whole number, such as "7".');
+    default:throw pyErr(line,'range() belongs in a “for” line, like: for i in range(4):');
+  }}
+/* Run one line. Returns false when the program has finished or stopped with a mistake. */
+function botStep(b){
+  if(b.done||!b.run)return false;b.changed=null;
+  try{if(b.steps>=PY_LIMIT)throw pyErr(b.line,`Stopped after ${PY_LIMIT} steps. Is there a loop that never ends?`);
+    if(b.run.next().done){b.done=true;b.line=0;b.win=(!b.flag||b.flag===b.x+','+b.y)&&!b.gems.size;return false;}b.steps++;return true;}
+  catch(e){b.done=true;b.line=e.py?e.line:b.line;b.error=e.py?e.message:'That is too complicated for this small lab. Try something shorter.';return false;}}
+
+return{pyParse,pyShow,PY_WORDS,PY_FNS,BOT_W,BOT_H,mapSet,botNew,botStep,rng,bin,hex,GATES,CELLS,OPS,cellText,encode,assemble,cpuNew,cpuStep,compile,bootPlan,DRIVES,LATENCY,DIRTY,APPS,OS_GB,memNew,memUsed,memOpen,memPowerCut,TASKS,schedNew,schedTick,schedStats,TURN_MS,LINKS,linkId,CUTTABLE,route,SITES,SPEEDS,webPlan,packetsNew,packetStep,
   DH,powmod,cipher,toBytes,fromBytes,netNew,netRun,netTrain,netPick,accuracy,points,SHAPES,SHAPE_NAMES,shapeBits,shapeData,words,wordModel,nextWords,sample};
 })();
 /* SIM-END */
@@ -1017,7 +1237,41 @@ const STORIES={
 };
 const PICTURES=Object.fromEntries(SIM.SHAPE_NAMES.map(k=>[k,SIM.shapeBits(k)]));
 
-const TRACKS=[{id:'fun',name:'Fundamentals',color:'#1F7A80'},{id:'hw',name:'Hardware',color:'#B84300'},{id:'sw',name:'Software',color:'#5A46A8'},{id:'net',name:'Networking',color:'#2059B5'},{id:'ai',name:'AI',color:'#A32F6E'}];
+const TRACKS=[{id:'fun',name:'Fundamentals',color:'#1F7A80'},{id:'hw',name:'Hardware',color:'#B84300'},{id:'sw',name:'Software',color:'#5A46A8'},{id:'net',name:'Networking',color:'#2059B5'},{id:'ai',name:'AI',color:'#A32F6E'},{id:'code',name:'Coding',color:'#8A4B00'}];
+
+/* ---------- coding lessons: each has tasks (a board and some starting code), and buttons that add lines ---------- */
+const CMD={fwd:'forward()',left:'left()',right:'right()',pick:'pick()',print:'print("Hi")',for:'for i in range(3):',while:'while not at_flag():',wall:'if wall_ahead():',gem:'if on_gem():',else:'else:',def:'def hop():'};
+const dentOf=s=>/^ */.exec(s.replace(/\t/g,'    '))[0].length;
+const opensBlock=s=>/:\s*(#.*)?$/.test(s);
+function nextDent(o){if(o.dent!=null)return o.dent;const last=o.src.trimEnd().split('\n').pop();return last.trim()?dentOf(last)+(opensBlock(last)?4:0):0;}
+function outDent(o){const rows=o.src.trimEnd().split('\n'),now=nextDent(o);if(opensBlock(rows[rows.length-1]))return now;return Math.max(0,...rows.map(dentOf).filter(d=>d<now));}
+function addLine(o,text){const src=o.src.trimEnd();let d=nextDent(o);if(text==='else:'&&o.dent==null)d=outDent(o);o.src=(src?src+'\n':'')+' '.repeat(d)+text;o.dent=null;}
+const boardMap=(S,edit)=>{const b=S.b,face=['▶','▼','◀','▲'][((b.turn%4)+4)%4];let h='';for(let y=0;y<SIM.BOT_H;y++)for(let x=0;x<SIM.BOT_W;x++){const k=x+','+y,bot=b.x===x&&b.y===y,what=bot?'robot':b.walls.has(k)?'wall':b.gems.has(k)?'gem':b.flag===k?'flag':'empty',sign={robot:face,wall:'',gem:'◆',flag:'⚑',empty:''}[what];
+    h+=edit?`<button class="sq ${what}" data-pick="t${x}${y}" aria-label="Row ${y+1}, column ${x+1}: ${what}">${sign}</button>`:`<span class="sq ${what}">${sign}</span>`;}
+  return `<div class="board${edit?' edit':''}" ${edit?'role="group" aria-label="Board. Press a square to change it."':'role="img" aria-label="The board"'}>${h}</div>`;};
+const codeLesson=L=>({track:'code',ms:520,code:true,cmds:['fwd','left','right','pick'],
+  get defaults(){const [k,t]=Object.entries(this.tasks)[0];return{task:k,src:t.src,dent:null,...(this.extra||{})};},
+  keep(o){return this.tasks[o.task]?{task:o.task,src:this.tasks[o.task].src,...(o.map?{map:o.map}:{})}:{};},
+  controls(S){const blocks=this.cmds.some(c=>opensBlock(CMD[c]));return[{id:'task',type:'select',label:this.taskLabel||'Mission',cls:'wide',opts:Object.entries(this.tasks).map(([k,t])=>[k,t.name])},...(this.tools||[]),
+    ...this.cmds.map(c=>({id:'add-'+c,type:'press',label:CMD[c],cls:'cmd'})),...(blocks?[{id:'out',type:'press',label:'⇤ End the block',cls:'edit',on:S.o.dent!=null}]:[]),{id:'undo',type:'press',label:'⌫ Remove last line',cls:'edit'},{id:'clear',type:'press',label:'Clear all',cls:'edit'},
+    {id:'src',type:'code',label:'Your program. Tap the commands above, or type here',line:S.b.done&&!S.b.error?0:S.b.line,bad:S.p.ok?S.b.error?S.b.line:0:S.p.line}];},
+  opt(o,id){o.dent=null;if(id==='task')o.src=this.tasks[o.task].src;},
+  make(o){const p=SIM.pyParse(o.src);return{p,b:SIM.botNew(p,o.map||this.tasks[o.task].map)};},
+  renew(S){Object.assign(S,this.make(S.o),{finished:false});},
+  press(S,id){const o=S.o;if(id==='undo'){const r=o.src.trimEnd().split('\n');r.pop();o.src=r.join('\n');o.dent=null;}else if(id==='clear'){o.src='';o.dent=null;}
+    else if(id==='out'){const d=outDent(o);if(d!==nextDent(o))o.dent=d;}else if(o.src.split('\n').length<40)addLine(o,CMD[id.slice(4)]);this.renew(S);},
+  step(S,fx){if(!S.p.ok)return false;const more=SIM.botStep(S.b);if(!more)this.check(S,fx);return more;},
+  view(S){const b=S.b,vars=[...(b.frames.length?b.frames[b.frames.length-1].vars:[]),...b.vars].filter(([k],i,a)=>a.findIndex(x=>x[0]===k)===i).slice(-4),text={out:b.out.length?b.out[b.out.length-1]:'–'},on={};
+    vars.forEach(([k,v],i)=>{text['v'+i]=`${k} = ${SIM.pyShow(v)}`;if(k===b.changed)on['v'+i]=1;});b.trail.forEach(k=>{on['t'+k.replace(',','')]=.4;});if(b.out.length&&/^Show/.test(b.say)&&!b.done)on.out=1;
+    return{scene:'bot',on,text,show:vars.map((_,i)=>'v'+i),bot:{x:b.x,y:b.y,turn:b.turn,bump:b.bump,win:b.done&&b.win},walls:[...b.walls],gems:[...b.gems],flag:b.flag};},
+  note(S){const b=S.b,at=S.p.ok?b.line:S.p.line,err=S.p.ok?b.error:S.p.error;if(err){const t=this.tasks[S.o.task];return(S.p.ok||S.o.src!==t.src?'':t.ask+' ')+(at?`Line ${at}: ${err}`:err);}
+    if(b.done)return b.win?(b.total||b.flag?'Mission complete! ':'Finished. ')+(b.total?`${b.total} of ${b.total} gems collected.`:b.flag?'The robot is on the flag.':'Every line has run.'):`The program finished, but ${b.flag&&b.flag!==b.x+','+b.y?'the robot is not on the flag':`${b.gems.size} gem${b.gems.size===1?' is':'s are'} still on the board`}. Change it and try again.`;
+    return b.steps?`Line ${b.line}: ${b.say}`:this.tasks[S.o.task].ask;},
+  readout(S){const b=S.b,err=S.p.ok?b.error:S.p.error,vars=[...b.vars],f=b.frames[b.frames.length-1];
+    return (err&&(S.p.line||b.line)?`<p class="oops">Line ${S.p.ok?b.line:S.p.line}: ${esc(err)}</p>`:'')+(b.done&&b.win?'<p class="yay">It works!</p>':'')+(this.tools?boardMap(S,true):boardMap(S))
+      +`<div class="spy scr"><small>Robot’s screen</small><p>${b.out.length?b.out.slice(-8).map(esc).join('<br>'):'Nothing printed yet'}</p></div>`+(f?[...f.vars].map(([k,v])=>row(`${esc(k)} (inside ${esc(f.name)})`,esc(SIM.pyShow(v)))).join(''):'')+vars.map(([k,v])=>row(esc(k),esc(SIM.pyShow(v)))).join('')+(b.total?row('Gems collected',`${b.got} of ${b.total}`):'')+row('Steps run',b.steps);},
+  ...L});
+const EMPTY_BOARD=['.......','.......','...R...','.......','.......'];
 
 /* ---------- lessons ----------
    make(o) builds a fresh run from the options. step(S,fx) moves on by one and returns false at the end.
@@ -1285,10 +1539,92 @@ const LESSONS=[
   view:S=>S.i<0?{scene:'pc',on:{},screen:{lines:['Ask me anything']}}:S.steps[S.i].v,
   note:S=>S.i<0?'Type a question and press ▶.':S.steps[S.i].text,
   readout:S=>S.i<0?'':stepList(S.steps,S.i,s=>`<em class="tag">${s.t}</em> ${esc(s.text)}`)},
+ codeLesson({icon:'seq',title:'Give the robot orders',lede:'A program is a list of steps. The computer does them in order, one at a time.',
+  overview:'Tap the command buttons to build a program, then press Run and watch the robot follow it. The robot does exactly what you wrote, not what you meant. That is what coding is: working out the steps, trying them, and fixing what goes wrong. These are real Python commands, written the way programmers write them.',
+  points:['The computer starts at line 1 and works down','left() and right() turn on the spot. They don’t move the robot','The coloured line is the one running now'],
+  terms:[['Program','A list of instructions for a computer.'],['Command','One instruction. Here it always ends with brackets: forward().'],['Sequence','Doing steps in order. Change the order and you change the result.'],['Run','Make the computer follow the program.'],['Python','A popular coding language, used in schools, science and AI.']],
+  goals:[['flag','Drive the robot to the flag'],['corner','Collect the gem, turn the corner and reach the flag'],['bump','Crash into a wall on purpose and read the message']],
+  quiz:[{q:'The robot faces right. It runs right(), then forward(). Where does it go?',o:['One square down the board','One square to the right','Two squares to the right'],a:0,why:'right() turns it to face down the board. forward() then moves it that way.'},{q:'You swap two lines in a program. What happens?',o:['Nothing changes','The computer swaps them back','It may do something different'],a:2,why:'The computer follows the order you wrote. Turning then moving is not the same as moving then turning.'}],
+  tasks:{walk:{name:'1 · Walk to the flag',ask:'The flag is 3 squares away, but there is only one forward(). Add more, then press ▶.',map:['.......','.......','.R..F..','.......','.......'],src:'forward()'},
+   corner:{name:'2 · Round the corner',ask:'The robot can already reach the gem. Add the lines that take it round the corner to the flag.',map:['.......','.R..*..','.###...','....F..','.......'],src:'forward(3)\npick()'},
+   free:{name:'3 · Drive anywhere',ask:'No mission here. Draw a square, or drive into the edge and see what happens.',map:EMPTY_BOARD,src:'forward()\nright()\nforward()'}},
+  check(S,fx){if(S.b.bump)fx.goal('bump');if(S.b.win&&S.o.task==='walk')fx.goal('flag');if(S.b.win&&S.o.task==='corner')fx.goal('corner');}}),
+
+ codeLesson({icon:'vars',title:'Variables',lede:'Named boxes that remember things while a program runs.',cmds:['fwd','pick','print'],
+  overview:'A variable is a name with a value stored in it. Write steps = 4 and the computer remembers 4 whenever you say steps. You can change the value at any time, which is how programs keep score and count things. Watch the boxes in front of the board fill up as each line runs.',
+  points:['name = value means “store this value under this name”','gems = gems + 1 takes the old value, adds 1 and stores it again','Text goes in quotes. Names and numbers don’t'],
+  terms:[['Variable','A name that holds a value.'],['Assign','Store a value in a variable, using one equals sign.'],['String','A piece of text, written in quotes: "Hello".'],['Integer','A whole number.'],['print()','Shows a value on the screen.']],
+  goals:[['steps','Change the variable so the robot reaches the flag'],['count','Collect every gem and print how many you have'],['hello','Make the robot say hello to you']],
+  quiz:[{q:'score = 5, then score = score + 2. What is score now?',o:['5','7','52'],a:1,why:'The right-hand side is worked out first: 5 + 2. Then 7 is stored in score.'},{q:'What does print("steps") show?',o:['The value of steps','The word steps','An error'],a:1,why:'Quotes make it text, so you see the word itself. Without quotes you would see the value.'}],
+  tasks:{steps:{name:'1 · How many steps?',ask:'steps is 2, but the flag is further away. Change the number, then press ▶.',map:['.......','.......','.R...F.','.......','.......'],src:'steps = 2\nforward(steps)\nprint(steps)'},
+   count:{name:'2 · Count the gems',ask:'The counting works for the first gem. Finish the program for the second gem, then go to the flag.',map:['.......','.......','R.*.*.F','.......','.......'],src:'gems = 0\nforward(2)\npick()\ngems = gems + 1\nprint(gems)'},
+   hello:{name:'3 · Say hello',ask:'Put your own name between the quotes, then press ▶.',map:EMPTY_BOARD,src:'name = "Robot"\nprint("Hello", name)'}},
+  check(S,fx){const b=S.b,t=S.o.task;if(t==='steps'&&b.win&&b.vars.size)fx.goal('steps');if(t==='count'&&b.win&&b.vars.size&&b.out[b.out.length-1]===String(b.total))fx.goal('count');
+    if(t==='hello'&&!b.error)for(const v of b.vars.values())if(typeof v==='string'&&v.trim()&&v!=='Robot'&&b.out.some(x=>x.includes(v)))fx.goal('hello');}}),
+
+ codeLesson({icon:'loops',title:'Loops',lede:'Say it once, and let the computer repeat it.',ms:430,cmds:['fwd','left','right','pick','for','while'],
+  overview:'Computers never get bored, so we let them do the repeating. A for loop runs its lines a set number of times. A while loop keeps going as long as something is true. The lines that belong to a loop are pushed in with spaces, which is called indenting.',
+  points:['Indented lines are inside the loop. The next line at the edge is outside it','Use for when you know how many times. Use while when you don’t','Something inside a while loop must change, or it never ends'],
+  terms:[['Loop','Lines that run again and again.'],['for … in range(4)','Runs four times. i counts 0, 1, 2, 3.'],['while','Repeats as long as its question is True.'],['Indent','Spaces at the start of a line, showing what it belongs to.'],['Infinite loop','A loop that never ends. This lab spots them for you.']],
+  goals:[['for','Reach the flag with a for loop'],['stairs','Climb down the stairs in 6 lines or fewer'],['while','Reach the flag with a while loop']],
+  quiz:[{q:'for i in range(3): What values does i take?',o:['1, 2, 3','0, 1, 2','0, 1, 2, 3'],a:1,why:'Counting starts at 0 and stops before 3. That is still three times round.'},{q:'A game should keep going until you lose. Which loop fits best?',o:['A while loop','A for loop','No loop'],a:0,why:'You can’t know how many rounds there will be, so you repeat while the player is still alive.'}],
+  tasks:{line:{name:'1 · The long road',ask:'The loop runs 3 times, but the flag is 6 squares away. Change one number, then press ▶.',map:['.......','.......','R.....F','.......','.......'],src:'for i in range(3):\n    forward()'},
+   stairs:{name:'2 · The stairs',ask:'These four moves climb down one stair. How many times should they repeat?',map:['R.#....','#..#...','##..#..','###..#.','####F..'],src:'for i in range(2):\n    forward()\n    right()\n    forward()\n    left()'},
+   until:{name:'3 · Until you get there',ask:'This robot only spins. Change the line inside the loop so that it gets to the flag.',map:['.......','.......','.R...F.','.......','.......'],src:'while not at_flag():\n    left()'}},
+  check(S,fx){const b=S.b,t=S.o.task,u=S.p.uses;if(!b.win)return;if(t==='line'&&u.has('for'))fx.goal('for');if(t==='stairs'&&S.p.lines<=6&&(u.has('for')||u.has('while')))fx.goal('stairs');if(u.has('while'))fx.goal('while');}}),
+
+ codeLesson({icon:'ifs',title:'Making decisions',lede:'if, elif and else let a program choose what to do.',ms:330,cmds:['fwd','left','right','pick','while','wall','gem','else'],
+  overview:'An if line asks a question with a True or False answer. If it is True, the indented lines run. If not, they are skipped, and the else lines run instead. The robot has three sensors to ask: wall_ahead(), on_gem() and at_flag(). Real robots and self-driving cars choose what to do in the same way, using real sensors.',
+  points:['== asks “are these the same?”. A single = stores a value','elif means “otherwise, check this too”','Put an if inside a loop and the robot keeps deciding as it goes'],
+  terms:[['Condition','A question with a True or False answer.'],['Boolean','A value that is either True or False.'],['Sensor','A part that tells a robot about the world around it.'],['if, elif, else','Run these lines, or those, depending on the answer.'],['Compare','== same, != different, < less, > more, >= at least.']],
+  goals:[['path','Get through the winding corridor'],['gems','Collect every gem, wherever they are'],['full','Make the machine print Full price']],
+  quiz:[{q:'age = 13. What does “if age > 13:” do?',o:['Runs its lines','Skips its lines','Gives an error'],a:1,why:'13 is not more than 13. To include 13 as well, write age >= 13.'},{q:'The if was True and its lines ran. What happens to its else?',o:['It is skipped','It runs too','It runs first'],a:0,why:'Only one of the two ever runs.'}],
+  tasks:{path:{name:'1 · The winding corridor',ask:'At each wall the robot turns left and gets stuck. Which way should it turn?',map:['R......','######.','....F#.','.#####.','.......'],src:'while not at_flag():\n    if wall_ahead():\n        left()\n    else:\n        forward()'},
+   gems:{name:'2 · Only if there is a gem',ask:'pick() goes wrong on an empty square. Use “if on_gem():” so that it only picks up when there is a gem.',map:['.......','.......','R*.**.F','.......','.......'],src:'while not at_flag():\n    forward()\n    pick()'},
+   price:{name:'3 · The ticket machine',ask:'Follow the questions for age 9. Then change the age and try again.',map:EMPTY_BOARD,src:'age = 9\nif age < 5:\n    print("Free")\nelif age < 13:\n    print("Half price")\nelse:\n    print("Full price")'}},
+  check(S,fx){const b=S.b,t=S.o.task,u=S.p.uses;if(!b.win)return;if(t==='path')fx.goal('path');if(t==='gems'&&u.has('if'))fx.goal('gems');if(t==='price'&&u.has('if')&&b.out.includes('Full price'))fx.goal('full');}}),
+
+ codeLesson({icon:'funcs',title:'Functions',lede:'Teach the computer a new command, then use it as often as you like.',ms:430,cmds:['fwd','left','right','pick','for','def'],
+  overview:'A function is a group of lines with a name. You write it once with def, and then its name works like any other command. Values in the brackets let the same function do slightly different jobs. Big programs are built this way: small, named pieces that each do one thing.',
+  points:['def only teaches the command. Nothing happens until you use it','Values in the brackets are handed to the function','return sends an answer back to where the function was used'],
+  terms:[['Function','A named group of lines that you can use again.'],['def','Short for define: “here is a new command”.'],['Call','Use a function by writing its name and brackets.'],['Parameter','A name in the brackets that receives a value.'],['return','Send a value back from a function.']],
+  goals:[['reuse','Collect all the gems by using hop() three times'],['value','Use side() with two different numbers and collect all the gems'],['return','Print 42 using a function that returns a value']],
+  quiz:[{q:'A program has “def dance():” but never says dance(). What happens?',o:['The robot dances once','Nothing. It was never used','An error'],a:1,why:'def only stores the instructions. They run when you call the function.'},{q:'Why put lines in a function instead of copying them?',o:['It makes the computer faster','Python insists on it','You can fix or change them in one place'],a:2,why:'If the same lines are copied five times, a mistake has to be fixed five times.'}],
+  tasks:{hop:{name:'1 · One new command',ask:'hop() is used once and gets one gem. Use it again to get the others.',map:['.......','.R..*..','.......','.......','.*..*..'],src:'def hop():\n    forward(3)\n    pick()\n    right()\n\nhop()'},
+   side:{name:'2 · Different sizes',ask:'side(n) moves n squares, then picks and turns. Add more sides, with the right numbers.',map:['R....*.','.......','.......','*....*.','.......'],src:'def side(n):\n    forward(n)\n    pick()\n    right()\n\nside(5)'},
+   ret:{name:'3 · Getting an answer back',ask:'double(4) gives 8. What would you put in the brackets to print 42?',map:EMPTY_BOARD,src:'def double(n):\n    return n * 2\n\nprint(double(4))'}},
+  check(S,fx){const b=S.b,t=S.o.task;if(!b.win)return;const by={};b.calls.forEach(([n,...a])=>{(by[n]=by[n]||[]).push(a.join());});const lists=Object.values(by);
+    if(t==='hop'&&lists.some(l=>l.length>=3))fx.goal('reuse');if(t==='side'&&lists.some(l=>new Set(l).size>1))fx.goal('value');if(t==='ret'&&S.p.uses.has('return')&&lists.length&&b.out.includes('42'))fx.goal('return');}}),
+
+ codeLesson({icon:'debug',title:'Find the bug',lede:'Every programmer makes mistakes. Good ones know how to hunt them down.',cmds:['fwd','left','right','pick','for'],taskLabel:'Broken program',
+  overview:'A mistake in a program is called a bug, and fixing it is debugging. Some bugs break the rules of the language, so the program won’t start. Others run perfectly but do the wrong thing, and those are harder to spot. Use Step to run one line at a time and compare what happens with what you expected.',
+  points:['Read the message. It tells you which line to look at','Step through slowly and find the first moment it goes wrong','Change one thing at a time, then run it again'],
+  terms:[['Bug','A mistake in a program.'],['Debugging','Finding and fixing bugs.'],['Syntax error','The code breaks the rules of the language, like a missing colon.'],['Logic error','The code runs, but does the wrong thing.'],['Off by one','Counting one too many or one too few. Everybody does it.']],
+  goals:[['syntax','Fix the program that won’t start'],['turn','Fix the robot that goes the wrong way'],['off','Fix the robot that stops too soon']],
+  quiz:[{q:'A program runs without any message, but the answer is wrong. What kind of bug is it?',o:['A syntax error','A logic error','A broken computer'],a:1,why:'The computer did what the code said. The code said the wrong thing.'},{q:'What is the best first step when something goes wrong?',o:['Delete it and start again','Change lots of things at once','Read the message and find the line'],a:2,why:'The message usually points at the right place. Change one thing, then test again.'}],
+  tasks:{syntax:{name:'1 · It won’t start',ask:'There are two spelling or punctuation mistakes. Fix one, then see what happens.',map:['.......','.......','.R..F..','.......','.......'],src:'for i in range(3)\n    foward()'},
+   turn:{name:'2 · Wrong way',ask:'Step through it. Which line goes wrong first?',map:['.......','.R..#..','...*...','.##....','...F...'],src:'forward(2)\nright()\nforward()\npick()\nleft()\nforward(2)'},
+   off:{name:'3 · Nearly there',ask:'It runs without a message but never finishes the job. Count the squares.',map:['.......','.......','R*****F','.......','.......'],src:'for i in range(4):\n    forward()\n    pick()\nforward()'}},
+  check(S,fx){if(S.b.win)fx.goal({syntax:'syntax',turn:'turn',off:'off'}[S.o.task]);}}),
+
+ codeLesson({icon:'build',title:'Build your own level',lede:'Design a board, write the code, and solve your own puzzle.',ms:330,taskLabel:'Start from',cmds:['fwd','left','right','pick','for','while','wall','gem','else','def','print'],
+  overview:'Now it is all yours. Choose what to place, then press squares on the 3D board or on the small map to build a level. Then write a program that solves it. Try a maze, a treasure hunt, or a robot that finds its own way out. Swap levels with a friend and see who solves it in the fewest lines.',
+  points:['Build a small level first, and test your code often','A robot that uses sensors can solve levels it has never seen','Shorter isn’t always better. Clear is better'],
+  terms:[['Algorithm','A clear set of steps that solves a problem.'],['Test','Run the program to check that it really works.'],['Level design','Making a puzzle that is hard enough to be fun.'],['Project','Something you plan, build, test and improve.']],
+  goals:[['design','Place at least 4 walls and 2 gems'],['solve','Solve your own level: get every gem and reach the flag'],['smart','Solve it with a loop and an if']],
+  quiz:[{q:'You move the flag, and your program stops working. Which program would still work?',o:['One with exact numbers of steps','One that uses sensors and a loop','A longer one'],a:1,why:'Sensors let the robot react to the board it is on, instead of remembering just one route.'},{q:'What is an algorithm?',o:['A clear set of steps that solves a problem','A kind of robot','A coding language'],a:0,why:'A recipe is an algorithm too. Code is one way to write an algorithm down.'}],
+  tasks:{open:{name:'An empty board',ask:'Choose what to place, then press squares on the board. After that, write the code to solve it.',map:['R......','.......','.......','.......','......F'],src:'forward()'},
+   edge:{name:'A robot that follows the edge',ask:'This robot follows the edge and picks up what it finds. Change the level and see if it still works.',map:['R..*...','.......','.......','.......','F...*..'],src:'while not at_flag():\n    if on_gem():\n        pick()\n    if wall_ahead():\n        right()\n    else:\n        forward()'}},
+  extra:{brush:'#',map:null,mine:false},live:['brush'],
+  tools:[{id:'brush',type:'select',label:'Place',opts:[['#','Wall'],['*','Gem'],['F','Flag'],['R','Robot’s start'],['.','Empty square']]}],
+  opt(o,id){if(id==='brush')return;o.dent=null;if(id==='task'){o.src=this.tasks[o.task].src;o.map=null;o.mine=false;}},
+  keep(o){return{task:o.task,src:this.tasks[o.task].src,map:null,brush:o.brush};},
+  pick(S,n,fx){if(!/^t\d\d$/.test(n))return;const was=S.o.map||this.tasks[S.o.task].map,x=+n[1],y=+n[2];S.o.map=SIM.mapSet(was,x,y,was[y][x]===S.o.brush?'.':S.o.brush);S.o.mine=true;this.renew(S);if(S.b.walls.size>=4&&S.b.gems.size>=2)fx.goal('design');},
+  check(S,fx){const u=S.p.uses;if(!S.b.win||!S.o.mine||!S.b.total||!S.b.flag)return;fx.goal('solve');if((u.has('for')||u.has('while'))&&u.has('if'))fx.goal('smart');}}),
 ].map((L,i)=>Object.assign(L,{n:i+1}));
 /* LESSONS-END */
 
-/* ---------- the 3D bench: seven scenes, built the first time a lesson needs them ----------
+/* ---------- the 3D bench: each scene is built the first time a lesson needs it ----------
    A scene is a set of named nodes. A lesson describes what it wants in a plain object
    ({scene, on:{node:0..1}, text:{node:'...'}, ...}) and the bench draws it. */
 function createBench(host,api){
@@ -1602,6 +1938,30 @@ function createBench(host,api){
         n.W.forEach(w=>w.forEach(r=>r.forEach(x=>{const a=.08+.8*Math.abs(x)/max,c=x>=0?[.02,.25,.27]:[.8,.12,.02];C.setXYZW(e++,...c,a);C.setXYZW(e++,...c,a);})));C.needsUpdate=true;
         (v.act||[]).forEach((a,l)=>a.forEach((x,i)=>{const c=cells[l]&&cells[l][i];if(c){const k=Math.max(0,Math.min(1,l===0&&a.length===25?(x+1)/2:Math.abs(x)));c.material.color.lerpColors(CREAM,HOT,k);c.material.emissiveIntensity=k*.35;}}));};
       return S;},
+    /* a board of squares with a small robot, and boxes in front for its variables and screen */
+    bot(){const S=newScene([0,14.2,9.2],[0,.2,.95]);S.view.wide=1.58;const G=1.55,X=x=>(x-3)*G,Z=y=>(y-2)*G-.7,at={};
+      const base=rbox(7*G+.7,.4,5*G+.7,M(0xC9A26A,{roughness:.7}),.3);base.position.set(0,.2,-.7);S.root.add(base);
+      const brick=M(0x9C4F34,{roughness:.8}),cap=M(0xC77B58,{roughness:.7}),gm=M(0x8B5CF6,{roughness:.15,metalness:.2,envMapIntensity:1.1,emissive:lin(0x6E3FE0),emissiveIntensity:.35}),gemG=new T.OctahedronGeometry(.36),pole=metal();
+      for(let y=0;y<5;y++)for(let x=0;x<7;x++){const m=M((x+y)%2?0xF3E9D4:0xE4D3AF,{roughness:.75}),t=rbox(G-.08,.12,G-.08,m,.1);t.position.y=.06;
+        at[x+','+y]={x,y,n:S.node('t'+x+y,X(x),.4,Z(y),{add:[t],mats:[m],color:'#2F9AA0',tint:true,gain:.08,halo:0,tip:{t:'Square',d:`Row ${y+1}, column ${x+1}`}})};}
+      const own=(c,k,o,want)=>{if(!c[k]&&want){c[k]=o();c[k].traverse(q=>{q.userData.node=c.n;});}if(!c[k])return;if(want&&!c[k].parent)c.n.g.add(c[k]);if(!want&&c[k].parent)c.n.g.remove(c[k]);};
+      const wall=()=>{const g=new T.Group();g.add(put(rbox(G-.14,.48,G-.14,brick,.08),0,.34,0),put(rbox(G-.04,.12,G-.04,cap,.08),0,.62,0));return g;},gem=()=>{const g=new T.Group(),q=mesh(gemG,gm);q.position.y=.68;g.add(q);return g;};
+      const flag=()=>{const g=new T.Group(),s=new T.Shape(),fm=M(0xE85C0C,{roughness:.6,side:T.DoubleSide});s.moveTo(0,0);s.lineTo(.8,.27);s.lineTo(0,.54);const f=mesh(new T.ShapeGeometry(s),fm);f.position.set(.04,1.16,0);g.add(put(cyl(.2,.24,.1,M(0x1E2B45)),0,.17,0),put(cyl(.04,.04,1.6,pole),0,.92,0),f);g.position.set(-.42,0,-.42);return g;};
+      /* the robot faces +x when it is not turned */
+      const bot=new T.Group(),body=new T.Group(),navy=M(0x1E2B45,{roughness:.4}),orange=M(0xFF6A13,{roughness:.4}),tyre=M(0x15161A,{roughness:.8}),eye=M(0x7CF5E6,{emissive:lin(0x35E0CC),emissiveIntensity:1.1}),wheels=[];
+      [[.26,.42],[.26,-.42],[-.26,.42],[-.26,-.42]].forEach(([a,b])=>{const w=cyl(.2,.2,.14,tyre,20);w.rotation.x=Math.PI/2;w.position.set(a,.2,b);wheels.push(w);body.add(w);});
+      body.add(put(rbox(.92,.34,.7,orange,.12),0,.4,0),put(rbox(.62,.46,.64,navy,.12),-.02,.82,0),put(box(.03,.24,.5,M(0x0C0F18,{roughness:.2})),.3,.85,0),put(mesh(new T.SphereGeometry(.07,14,10),eye),.32,.87,.13),put(mesh(new T.SphereGeometry(.07,14,10),eye),.32,.87,-.13),put(cyl(.02,.02,.3,pole),-.12,1.18,0),put(mesh(new T.SphereGeometry(.075,14,10),orange),-.12,1.36,0));
+      {const s=new T.Shape();s.moveTo(-.16,-.2);s.lineTo(.2,0);s.lineTo(-.16,.2);const a=new T.Mesh(new T.ShapeGeometry(s),new T.MeshBasicMaterial({color:lin(0xF6EDDD),toneMapped:false}));a.rotation.x=-Math.PI/2;a.position.set(0,1.063,0);body.add(a);} // an arrow on its head, to show which way it faces
+      bot.add(body);S.root.add(bot);
+      for(let i=0;i<4;i++)S.block('v'+i,-4.72+i*2.28,0,5,2.14,.36,1.1,[TEAL,PURPLE,'#2059B5','#A32F6E'][i],'',{opt:true,tip:{t:'Variable',d:'A named box that holds a value.'}});
+      S.block('out',4.55,0,5,2.5,.36,1.1,INK,'SCREEN',{tip:{t:'Robot’s screen',d:'print() shows things here.'}});
+      let to=null,t=0;
+      S.apply=v=>{const w=new Set(v.walls||[]),g=new Set(v.gems||[]);for(const k in at){const c=at[k];own(c,'wall',wall,w.has(k));own(c,'gem',gem,g.has(k));own(c,'flag',flag,v.flag===k);}
+        const first=!to;to=v.bot;if(first&&to){bot.position.set(X(to.x),.52,Z(to.y));bot.rotation.y=-to.turn*Math.PI/2;}};
+      S.tick=dt=>{if(!to)return;t+=dt;const k=Math.min(1,dt*(reduce?60:9)),dx=X(to.x)-bot.position.x,dz=Z(to.y)-bot.position.z,far=Math.hypot(dx,dz);bot.position.x+=dx*k;bot.position.z+=dz*k;bot.rotation.y+=(-to.turn*Math.PI/2-bot.rotation.y)*k;
+        body.rotation.z+=((to.bump?-.2:0)-body.rotation.z)*k;body.position.x+=((to.bump?.22:0)-body.position.x)*k;body.position.y=to.win&&!reduce?Math.abs(Math.sin(t*6))*.35:0;
+        if(!reduce){wheels.forEach(w=>{w.rotation.y+=far*.25;});for(const c in at){const q=at[c].gem;if(q&&q.parent){q.children[0].rotation.y=t*1.4;q.children[0].position.y=.68+Math.sin(t*2.2+at[c].x)*.06;}}}};
+      return S;},
     /* the likely next words, as a bar chart you can walk around */
     bars(){const S=newScene([0,7,15.5],[0,2.4,0]);const base=box(14,.3,3.4,M(0xE0CBA0,{roughness:.8}));base.position.y=.15;S.root.add(base);const B=[];
       for(let i=0;i<6;i++){const m=M(i?0x1F7A80:0xFF6A13),b=box(1.5,1,1.5,m);const x=-5.6+i*2.24;b.position.set(x,.8,0);const w=label('',{size:.5,front:true}),p=label('',{size:.46,bg:INK,fg:'#F6EDDD'});w.position.set(x,.55,1.75);S.root.add(b,w,p);B.push({b,w,p,x,h:.02,to:.02});}
@@ -1723,29 +2083,37 @@ function renderRun(){const r=$('#crun');r.classList.toggle('stop',running);$('#r
   $('#mode').classList.toggle('run',running);$('#modetext').textContent=`${track(L).name} · ${running?'running':'ready'}`;}
 $('#crun').onclick=toggleRun;
 $('#cstep').onclick=()=>{stop();doStep();};
-$('#creset').onclick=()=>{stop();if(L.forget)L.forget();S={o:{...L.defaults}};restart();refresh();};
+$('#creset').onclick=()=>{stop();if(L.forget)L.forget();S={o:{...L.defaults,...(L.keep?L.keep(S.o):{})}};restart();refresh();};
 
 /* ---------- controls, built from each lesson's description ---------- */
 let ctlKey='';
 const cid=c=>'c-'+c.id;
 function controlHTML(c){const v=S.o[c.id],id=cid(c);
   if(c.type==='toggle')return `<button class="ctl" id="${id}" data-toggle="${c.id}" aria-pressed="${!!v}"><span class="tog" aria-hidden="true"></span><span class="cl">${esc(c.label)}</span></button>`;
-  if(c.type==='press')return `<button class="ctl" id="${id}" data-press="${c.id}" ${c.on===undefined?'':`aria-pressed="${!!c.on}"`}><span class="cl">${esc(c.label)}</span><small>${esc(c.small||'')}</small></button>`;
-  if(c.type==='select')return `<label class="sel" for="${id}">${esc(c.label)}<select id="${id}" data-opt="${c.id}" ${c.num?'data-num="1"':''}>${c.opts.map(([k,t])=>`<option value="${esc(k)}">${esc(t)}</option>`).join('')}</select></label>`;
+  if(c.type==='press')return `<button class="ctl ${c.cls||''}" id="${id}" data-press="${c.id}" ${c.on===undefined?'':`aria-pressed="${!!c.on}"`}><span class="cl">${esc(c.label)}</span><small>${esc(c.small||'')}</small></button>`;
+  if(c.type==='select')return `<label class="sel ${c.cls||''}" for="${id}">${esc(c.label)}<select id="${id}" data-opt="${c.id}" ${c.num?'data-num="1"':''}>${c.opts.map(([k,t])=>`<option value="${esc(k)}">${esc(t)}</option>`).join('')}</select></label>`;
   if(c.type==='range')return `<label class="rng" for="${id}"><span>${esc(c.label)} <b></b></span><input type="range" id="${id}" data-opt="${c.id}" data-num="1" min="${c.min}" max="${c.max}" step="${c.step||1}"></label>`;
+  if(c.type==='code')return `<div class="codewrap"><label for="${id}">${esc(c.label)}</label><div class="codebox"><pre aria-hidden="true"></pre><textarea id="${id}" data-opt="${c.id}" data-code wrap="off" maxlength="2000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div>`;
   if(c.type==='area')return `<label class="sel wide" for="${id}">${esc(c.label)}<textarea id="${id}" data-opt="${c.id}" rows="${c.rows}" maxlength="6000" spellcheck="false" autocapitalize="off"></textarea></label>`;
   return `<label class="sel ${c.max===1?'tiny':'grow'}" for="${id}">${esc(c.label)}<input type="text" id="${id}" data-opt="${c.id}" maxlength="${c.max||40}" autocomplete="off" spellcheck="false"></label>`;}
+/* Colours the program and marks the running line. The text box sits on top of this copy, with see-through letters. */
+const CODE_RE=new RegExp(`(#.*)|("[^"]*"?|'[^']*'?)|([\\p{L}_][\\p{L}\\p{M}\\p{N}_]*)|(\\d+)|[^]`,'gu');
+const paintCode=(src,now,bad)=>src.split('\n').map((l,i)=>`<span class="${i+1===bad?'bad':i+1===now?'now':''}">${l.replace(CODE_RE,(m,h,s,w,n)=>{const c=h?'h':s?'s':n?'n':w?SIM.PY_WORDS.includes(w)?'k':Object.hasOwn(SIM.PY_FNS,w)?'c':'':'';return c?`<i class="${c}">${esc(m)}</i>`:esc(m);})||'&#8203;'}</span>`).join('');
 function syncControls(){
   const list=L.controls(S),key=L.n+':'+list.map(c=>c.id).join(),el=$('#inputs');
   if(key!==ctlKey){ctlKey=key;el.innerHTML=list.map(controlHTML).join('');el.classList.toggle('bitrow',!!L.bitrow);el.hidden=!list.length;}
   list.forEach(c=>{const e=document.getElementById(cid(c)),v=c.value!==undefined?c.value:S.o[c.id];
     if(c.type==='toggle')e.setAttribute('aria-pressed',!!v);
+    else if(c.type==='code'){if(e.value!==v)e.value=v;e.previousElementSibling.innerHTML=paintCode(v,c.line,c.bad);}
     else if(c.type==='press'){if(c.on!==undefined)e.setAttribute('aria-pressed',!!c.on);e.querySelector('.cl').textContent=c.label;e.querySelector('small').textContent=c.small||'';}
     else{if(e!==document.activeElement||c.type==='select'||c.type==='range'){if(e.value!==String(v??''))e.value=v??'';}if(c.type==='range')e.parentNode.querySelector('b').textContent=c.fmt?c.fmt(v):v;}});}
 $('#inputs').addEventListener('click',e=>{const t=e.target.closest('[data-toggle]'),p=e.target.closest('[data-press]');
   if(t)setOpt(t.dataset.toggle,typeof L.defaults[t.dataset.toggle]==='number'?+!S.o[t.dataset.toggle]:!S.o[t.dataset.toggle]);
-  else if(p){L.press(S,p.dataset.press,fx);refresh();}});
+  else if(p){if(L.code)stop();L.press(S,p.dataset.press,fx);refresh();}});
 $('#inputs').addEventListener('input',e=>{const o=e.target.dataset.opt;if(o)setOpt(o,e.target.dataset.num?+e.target.value:e.target.value);});
+/* In the code box, Enter keeps the indent (and adds one after a colon), and Ctrl+Enter runs. */
+$('#inputs').addEventListener('keydown',e=>{const t=e.target;if(t.dataset.code===undefined||e.key!=='Enter'||e.isComposing)return;e.preventDefault();if(e.ctrlKey||e.metaKey){toggleRun();return;}
+  const line=t.value.slice(0,t.selectionStart).split('\n').pop(),add='\n'+' '.repeat(dentOf(line)+(opensBlock(line)?4:0));if(t.value.length+add.length>2000)return;t.setRangeText(add,t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input',{bubbles:true}));});
 $('#readout').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;const k=b.dataset.pick;stop();L.pick(S,k,fx);refresh();const again=$(`#readout [data-pick="${k}"]`);if(again)again.focus();});
 
 /* ---------- the map (learning lesson) and the drawing grid (vision lesson) ---------- */
@@ -1763,7 +2131,248 @@ function drawExtra(){if(L.canvas){const c=$('#map');L.draw(S,c.getContext('2d'),
   if(L.grid)document.querySelectorAll('#extra [data-px]').forEach((b,i)=>b.setAttribute('aria-pressed',!!S.px[i]));}
 
 /* ---------- lesson panel ---------- */
-const TABS=['overview','words','goals','quiz'];
+const SIMPLE_GUIDE={
+  io:{
+    summary:'Think of a computer like making juice in a mixer. You put fruit in (input), the blades blend it (process), a jug holds it (store), and juice pours into your glass (output)!',
+    examples:[
+      ['Keyboard & Mouse (Input)','Like pressing a doorbell or raising your hand — it sends a message inside.'],
+      ['CPU (Process)','Like the chef in a kitchen who reads the order and mixes everything together.'],
+      ['RAM (Memory)','Like your study desk — it holds the book you are using right now.'],
+      ['SSD (Storage)','Like your school cupboard — it keeps your files safe even after you switch off.'],
+      ['Monitor & Speaker (Output)','Like the plate of food or music coming out so you can see or hear the answer.']
+    ],
+    realWorld:'An ATM machine works the same way: press buttons (input), check your balance (process), keep records safely (storage), and print a slip or give cash (output).'
+  },
+  bits:{
+    summary:'Computers do not count on ten fingers like we do. Inside, there are only tiny switches that are OFF (0) or ON (1) — just like your bedroom light switch!',
+    examples:[
+      ['One bit (0 or 1)','Like one light switch: OFF means 0, ON means 1.'],
+      ['Eight bits (1 byte)','Like 8 torchlights in a row. Each light is worth double the one on its right (1, 2, 4, 8, 16, 32, 64, 128).'],
+      ['Binary numbers','Like blinking a flashlight in a secret pattern to spell out a number.'],
+      ['Letters as numbers','Like giving each friend a roll number in class: letter A is number 65, B is 66!']
+    ],
+    realWorld:'Every photo, song, and cartoon on your phone is saved as millions of tiny ON and OFF switches.'
+  },
+  gate:{
+    summary:'A logic gate is like a rule for a door or bell. It checks if switches are ON or OFF, and decides whether the light turns on!',
+    examples:[
+      ['AND gate','Like a treasure box that needs TWO keys turned together. Only one key? It stays shut!'],
+      ['OR gate','Like a house with a front bell and a back bell. Press either bell (or both) and it rings!'],
+      ['NOT gate','Like an automatic night lamp — the opposite machine! When the room is dark (0), the lamp turns ON (1).'],
+      ['XOR gate','Like a staircase light controlled by two switches (top and bottom): flip either one to turn it on, flip both the same way to turn it off.']
+    ],
+    realWorld:'Cars use an AND rule for seatbelt alarms: if the engine is ON AND a seatbelt is OFF, it beeps!'
+  },
+  pc:{
+    summary:'Opening a PC is like looking inside a school building. Every part has one clear job, and all of them talk to each other to get your work done!',
+    examples:[
+      ['CPU (Processor)','The brain / chef — thinks and follows every instruction super fast.'],
+      ['CPU Cooler','A table fan blowing cool air on a hot day so the brain does not overheat.'],
+      ['RAM (Memory)','Your study desk — fast space for whatever you are using right now.'],
+      ['SSD (Storage)','Your school cupboard — keeps photos, games, and homework safe overnight.'],
+      ['GPU (Graphics Card)','A fast artist team that draws pictures, cartoons, and 3D games on your screen.'],
+      ['Power Supply (PSU)','Like a water filter for electricity — turns wall power into safe, steady power. Never open one!'],
+      ['Network Card','Like a walkie-talkie or front door connecting your PC to Wi-Fi and the internet.'],
+      ['Motherboard','Like school corridors linking every classroom so parts can pass notes to each other.']
+    ],
+    realWorld:'Tablets, laptops, and smartphones have the very same parts — just shrunk down to fit in your hand!'
+  },
+  cpu:{
+    summary:'Imagine a chef following a recipe card line by line. The CPU grabs one step, understands it, does the math, and moves its bookmark to the next step — billions of times every second!',
+    examples:[
+      ['Program Counter','Like a bookmark finger showing which line of the recipe comes next.'],
+      ['Instruction Register','The exact recipe step the chef is reading right now.'],
+      ['ALU','Like a tiny pocket calculator on the kitchen counter that adds and subtracts.'],
+      ['Accumulator','Like a mixing bowl holding the number you are working on right now.'],
+      ['JUMP / JZERO','Like a note saying: “If the bowl is empty, stop. Otherwise, go back to step 1!”']
+    ],
+    realWorld:'Every time you press a button in a game, the CPU finishes millions of these fetch–read–do cycles before you even blink.'
+  },
+  ram:{
+    summary:'Imagine doing homework at a study desk next to a school cupboard. You keep the books you are using right now on the desk (fast to grab!) and store everything safely inside the cupboard for tomorrow.',
+    examples:[
+      ['RAM (Study Desk)','Small and right in front of you. At bedtime (power off), the desk gets cleared completely!'],
+      ['Storage / SSD (Cupboard)','Big and keeps all your notebooks safe even when the lights go out.'],
+      ['Swapping (Full Desk)','When your desk runs out of space, you put the oldest book back in the cupboard first to make room — that takes extra time!'],
+      ['HDD vs SSD','HDD is like walking down a spinning shelf to find a book; SSD is like grabbing it straight from an open drawer!']
+    ],
+    realWorld:'When you forget to press Save and the power goes out, the missing work was only on the desk (RAM) — saved files live safely in the cupboard (Storage).'
+  },
+  boot:{
+    summary:'Switching on a computer is just like waking up in the morning! First it wakes up and checks its body, then it gets ready, and only then can your apps start.',
+    examples:[
+      ['Firmware / POST','Like waking up and checking: “Do I have my uniform, shoes, and school bag?”'],
+      ['Bootloader','Like opening the school gate so students can walk in.'],
+      ['Kernel / OS','Like the school principal arriving and organising all the classrooms.'],
+      ['Apps','Like your maths, drawing, and music classes starting once school is open!']
+    ],
+    realWorld:'If a PC beeps or says “No bootable device”, it is like waking up and realizing your school bag (the drive) is missing.'
+  },
+  os:{
+    summary:'The Operating System (OS) is like a school principal or a friendly waiter. When four apps want the brain at once, the OS gives each one a quick turn so everything feels smooth!',
+    examples:[
+      ['Process','Each running app — like music, drawing, and a game all waiting in line.'],
+      ['Scheduler (Round-robin)','Like a waiter giving every table one quick spoonful in turn so nobody waits forever.'],
+      ['Multiple Cores','Like having 4 chefs in the kitchen instead of 1 — 4 dishes cook at the same time!'],
+      ['Drivers','Like translators helping the principal talk to different helpers like printers and speakers.']
+    ],
+    realWorld:'Windows, Android, iOS, macOS, and Linux are all operating systems managing your apps behind the scenes.'
+  },
+  code:{
+    summary:'Humans like reading friendly sentences like “3 + 4 * 2”, while a CPU only understands tiny simple steps. A compiler is like a translator rewriting your recipe for a robot helper!',
+    examples:[
+      ['Source Code','Like a recipe written in easy English that people can read.'],
+      ['Compiler','Like translating the entire storybook into another language before reading it aloud.'],
+      ['Interpreter','Like a friend standing beside you translating one sentence at a time as you speak.'],
+      ['Optimiser','Like seeing “2 + 2 apples” in a recipe and shortening it straight to “4 apples” to save time!']
+    ],
+    realWorld:'Apps made for a Windows laptop have to be translated differently than apps made for an Android phone.'
+  },
+  web:{
+    summary:'Opening a website is like ordering a storybook from a shop in another city. You look up the shop’s address, send your order slip, and the shop sends the pages back!',
+    examples:[
+      ['DNS (Phone Book)','Like looking up a shop’s street address from its name before mailing a letter.'],
+      ['IP Address','Like the exact house number and pin code of that computer on the internet.'],
+      ['Client & Server','Your laptop is the customer asking for a book; the web server is the shopkeeper sending it back.'],
+      ['Cache (Remembered)','Like sticking the shop’s address on your fridge so you do not have to look it up again next time!'],
+      ['404 Error','Like asking a shopkeeper for a book they do not have on their shelf.']
+    ],
+    realWorld:'Every time you open a school website, video, or search page, this whole trip finishes in less than a second.'
+  },
+  packet:{
+    summary:'Imagine mailing a big comic book by cutting it into small numbered postcards. Even if one postcard takes a detour or gets lost, the numbers let your friend rebuild the whole book!',
+    examples:[
+      ['Packets','Small pieces of your message, each wearing a number tag (#1, #2, #3) and an address.'],
+      ['Router','Like a post office pointing each postcard down the fastest open road.'],
+      ['Cut Cable (Detour)','If one bridge closes, the post office simply sends trucks along another road!'],
+      ['ACK (Receipt)','Like texting your friend “Got card #2!” so they know it arrived safely.'],
+      ['Packet Loss','If no “Got it!” reply comes back, the sender simply mails that postcard again!']
+    ],
+    realWorld:'WhatsApp messages, online games, and YouTube videos all travel across the internet in tiny numbered packets.'
+  },
+  lock:{
+    summary:'Wi-Fi travels through the air, so anyone nearby could peek! Sending HTTP is like writing your secret on an open postcard, while HTTPS puts it inside a locked box.',
+    examples:[
+      ['HTTP (Open Postcard)','Anyone handling the postcard can read your PIN or password!'],
+      ['HTTPS (Locked Box)','Your message is scrambled into secret code — a snooper only sees messy symbols.'],
+      ['Diffie–Hellman Key','Like mixing a public paint colour with your own secret drop so both friends end up with the exact same secret colour without ever sending it!'],
+      ['Phishing (Fake Shop)','A padlock only proves nobody is peeking — always check the shop name on the sign so you do not talk to a fake shop!']
+    ],
+    realWorld:'Banks, shopping sites, and school portals use HTTPS (the little lock icon) to keep passwords private.'
+  },
+  learn:{
+    summary:'Instead of writing strict rules, you teach a computer the way you teach a little kid: show lots of examples with the right answers until it spots the pattern by itself!',
+    examples:[
+      ['Training Data & Labels','Like flashcards showing pictures of apples and bananas with their names written on the back.'],
+      ['Testing on New Data','Like a school exam with fresh questions — memorizing homework is not real learning!'],
+      ['Loss (Mistake Meter)','Like counting how many flashcards you got wrong; practice makes that number shrink.'],
+      ['Bias (Wrong Labels)','If someone wrongly writes “apple” on banana cards, the computer faithfully learns the wrong habit!']
+    ],
+    realWorld:'Photo apps that sort pictures of cats, dogs, or faces learn patterns from millions of labelled examples.'
+  },
+  nn:{
+    summary:'A neural network is like a team of friends solving a giant picture puzzle together. Each friend looks at one small clue and passes a vote to the next row!',
+    examples:[
+      ['Pixels (Input Layer)','Like 25 tiny tiles of a drawing — black means filled in, white means blank.'],
+      ['Hidden Neurons','Like teammates spotting little clues such as straight lines, corners, or loops.'],
+      ['Weights (Votes)','Like trusting a teammate who is usually right more strongly than one who guesses.'],
+      ['Guessing a Scribble','If the team only knows the letters T, L, O, and X, even a smiley face forces them to pick whichever of those 4 looks closest!']
+    ],
+    realWorld:'Apps that read your handwriting or recognize traffic signs in self-driving cars use huge neural networks like this.'
+  },
+  chat:{
+    summary:'A chatbot plays a super-fast word-guessing game! After reading lots of sentences, it asks: “What word usually comes next?” and builds an answer one word at a time.',
+    examples:[
+      ['Next-word Prediction','Like finishing the sentence “The dog chased the ___” — “ball” and “cat” are likely guesses!'],
+      ['Temperature (Creativity)','At 0, it always picks the safest top word. Turn it up and it rolls a dice to try sillier, rarer words!'],
+      ['Training Library','Just like a kid who only read stories about robots will mostly talk about robots.'],
+      ['Hallucination','Like someone guessing an answer confidently without checking the textbook — sounding sure does not mean it is true!']
+    ],
+    realWorld:'Phone keyboard autocomplete and AI chat helpers both guess likely next words — always double-check important facts!'
+  },
+  trip:{
+    summary:'Asking an AI a question is like writing a postcard to a giant expert library far away and reading the reply card it sends right back!',
+    examples:[
+      ['Keyboard & Bits','Writing your question down and turning every letter into a secret code of 0s and 1s.'],
+      ['OS & Encryption','Handing it to the school postman (OS), who puts it inside a locked box (HTTPS).'],
+      ['Packets & Routers','Cutting the card into numbered trucks that drive across post offices to another city.'],
+      ['Data Centre GPU','A giant team of calculators far away reading your words and guessing a reply one word at a time.'],
+      ['Return Trip & Screen','Sending the locked words back to your home so your screen can draw the answer for you!']
+    ],
+    realWorld:'Voice assistants and homework helpers do this entire cross-world journey every single time you hit Send.'
+  },
+  seq:{
+    summary:'A program is like a recipe, or like telling a friend the way to your house. The computer follows each step in order and never guesses what you meant.',
+    examples:[
+      ['Command','Like saying “take one step forward” to a friend wearing a blindfold.'],
+      ['Order matters','Put on your socks, then your shoes. Swap the steps and it goes wrong!'],
+      ['left() and right()','Like turning on the spot. You face a new way, but you haven’t walked anywhere yet.'],
+      ['Bump!','The friend with the blindfold walks into the wall because you said to. The steps need fixing, not the friend.']
+    ],
+    realWorld:'A washing machine follows a program too: fill, wash, rinse, spin. It always does the steps in the same order.'
+  },
+  vars:{
+    summary:'A variable is like a box with a name on it. You put something inside, and look in the box whenever you need it.',
+    examples:[
+      ['steps = 4','Put the number 4 in the box called “steps”.'],
+      ['gems = gems + 1','Look in the box, add one more, and put the new number back.'],
+      ['"Hello"','Quotes mean “this is just words”, like a speech bubble.'],
+      ['print()','Like holding up a card so that everyone can read it.']
+    ],
+    realWorld:'The score, your lives and your player name in a game are all variables.'
+  },
+  loops:{
+    summary:'A loop is like “do ten star jumps”. You say it once, and the jumping happens ten times.',
+    examples:[
+      ['for loop','Like climbing 10 stairs. You know the number before you start.'],
+      ['while loop','Like eating while you are still hungry. You stop when that changes.'],
+      ['Indenting','Like a list under a heading. It shows which lines belong to the loop.'],
+      ['Infinite loop','Like a song stuck on repeat because nobody presses stop.']
+    ],
+    realWorld:'Traffic lights run in a loop all day: green, amber, red, and round again.'
+  },
+  ifs:{
+    summary:'An if is like looking out of the window. If it is raining, take an umbrella. Otherwise, wear a cap.',
+    examples:[
+      ['if','“If it is raining…” The question is either true or false.'],
+      ['else','“Otherwise…” This is what you do when the answer is no.'],
+      ['elif','“If not that, then what about this?” It is one more question to try.'],
+      ['Sensor','Like your eyes and ears. It tells the robot what is around it.']
+    ],
+    realWorld:'Automatic doors use an if: if someone is near, open. Otherwise, stay shut.'
+  },
+  funcs:{
+    summary:'A function is like teaching a dog a trick. You teach it once, and then you only need to say the name.',
+    examples:[
+      ['def','Teaching the trick. Nothing happens yet.'],
+      ['Calling it','Saying “roll over!”. Now it happens.'],
+      ['Values in brackets','Like telling someone “jump 3 times” or “jump 5 times”. It is the same trick with a different number.'],
+      ['return','Like asking a friend to work out a sum. They come back and tell you the answer.']
+    ],
+    realWorld:'The buttons on a microwave are like functions. Press “popcorn” and all the right steps happen.'
+  },
+  debug:{
+    summary:'Debugging is detective work. Something went wrong, the clues are there, and you find out where.',
+    examples:[
+      ['Syntax error','Like a sentence with a missing word. The computer can’t understand it, so it won’t start.'],
+      ['Logic error','Like perfect directions to the wrong house.'],
+      ['Step button','Like watching a football replay in slow motion to see exactly what happened.'],
+      ['One change at a time','If you change five things and it works, you won’t know which one fixed it.']
+    ],
+    realWorld:'App updates often say “bug fixes”. Someone did this same detective work.'
+  },
+  build:{
+    summary:'You are the game designer and the programmer now. First build the puzzle, then teach the robot to solve it.',
+    examples:[
+      ['Placing squares','Like building with blocks. Try it, look at it, change it.'],
+      ['Algorithm','Your plan for solving the puzzle, one clear step after another.'],
+      ['Using sensors','Like walking through a dark room by feeling for the walls. It works in any room.'],
+      ['Testing','Like tasting the soup while you cook, instead of waiting until the end.']
+    ],
+    realWorld:'Robot vacuum cleaners meet a new room in every home. They use sensors, loops and decisions to get round it.'
+  }
+};
+const TABS=['overview','words','goals','quiz','simple'];
 function setTab(name,focus){
   TABS.forEach(t=>{const on=t===name,b=$('#tab-'+t);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#tp-'+t).hidden=!on;});
   document.querySelectorAll('.rbtn[data-go]').forEach(b=>{if(TABS.includes(b.dataset.go))b.setAttribute('aria-pressed',b.dataset.go===name);});
@@ -1771,9 +2380,12 @@ function setTab(name,focus){
 TABS.forEach((t,i)=>{const b=$('#tab-'+t);b.onclick=()=>setTab(t);b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setTab(TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length],true);}};});
 function renderHead(){const t=track(L),d=isDone(L);
   $('#phead').innerHTML=`<div class="tile">${svgI(ICONS[L.icon])}</div><div class="phtop"><span class="pnum">LESSON ${pad2(L.n)}</span><span class="pill" style="color:${t.color}"><i style="background:${t.color}"></i>${t.name}</span>${d?'<span class="pill"><i class="on"></i>Done</span>':''}</div><h2>${esc(L.title)}</h2><p>${esc(L.lede)}</p>`;}
+function renderSimple(){const g=SIMPLE_GUIDE[L.icon];const el=$('#tp-simple');
+  if(!g){el.innerHTML='';return;}
+  el.innerHTML=`<div class="info"><div class="icard"><span class="kicker">Simple Explanation</span><p>${esc(g.summary)}</p></div><div class="slist">${g.examples.map(([k,v])=>`<div class="srow"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div><div class="icard tipcard"><span class="kicker">In Real Life</span><p>${esc(g.realWorld)}</p></div></div>`;}
 function renderTabs(){
   $('#tp-overview').innerHTML=`<div class="ov"><p>${esc(L.overview)}</p></div><ul class="keypoints" style="margin:12px 0 0;padding:0">${L.points.map(p=>`<li><span class="kpi">${KP}</span><span>${esc(p)}</span></li>`).join('')}</ul>`;
-  $('#tp-words').innerHTML=`<dl class="words">${L.terms.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;renderGoals();renderQuiz();}
+  $('#tp-words').innerHTML=`<dl class="words">${L.terms.map(([t,d])=>`<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`;renderGoals();renderQuiz();renderSimple();}
 function renderGoals(){const m=metOf(L);$('#tp-goals').innerHTML=`<p class="kicker">Try these</p><ul class="goals">${L.goals.map(([id,t])=>`<li class="${m.has(id)?'met':''}"><span class="gb">${m.has(id)?CHECK:''}</span><span>${esc(t)}${m.has(id)?'<span class="sr"> (done)</span>':''}</span></li>`).join('')}</ul><p class="aside">Goals tick themselves when you meet them. Meet all ${L.goals.length} to finish the lesson.</p>`;
   $('#gcount').textContent=`${L.goals.filter(g=>m.has(g[0])).length}/${L.goals.length}`;}
 function renderQuiz(){const el=$('#tp-quiz');
@@ -1829,7 +2441,7 @@ renderProgress();select(hm&&LESSONS.some(l=>l.n===+hm[1])?+hm[1]:1);
     try{await Promise.race([Promise.all(['700 52px "JetBrains Mono"','700 20px "Barlow Condensed"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))]);}catch(e){} // labels are drawn once, so wait briefly for the font
     bench=createBench($('#view3d'),{pick(n){if(L.pick){stop();L.pick(S,n,fx);refresh();}},hideTip:()=>!!(L.hideTip&&L.hideTip(S))});
     $('#loading3d').hidden=true;refresh();}
-  catch(e){console.error(e);bench=null;$('#loading3d').textContent='The 3D view couldn’t start. It needs an internet connection and WebGL. The lessons still work without it.';}
+  catch(e){console.error(e);bench=null;document.body.classList.add('no3d');$('#loading3d').textContent='The 3D view couldn’t start. It needs an internet connection and WebGL. The lessons still work without it.';}
 })();
 
 })();
