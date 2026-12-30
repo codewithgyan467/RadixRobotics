@@ -180,8 +180,47 @@ describe("coding lessons: the small Python", () => {
   });
 });
 
+// The teacher's Solutions tab. Its data sits outside the lessons block, between these two lines.
+const SOLUTIONS = new Function(
+  `${html.slice(html.indexOf("const SOLUTIONS={"), html.indexOf("const TABS="))};return SOLUTIONS;`,
+)() as Record<string, Record<string, any>>;
+
+// Runs one solution the way the "Try this way" button does.
+const attempt = (L: any, task: string, code: string, setup: object = {}) => {
+  const o = { ...L.defaults, task };
+  L.onTask?.(o, L.tasks[task]);
+  Object.assign(o, setup, { src: code });
+  const S = Object.assign({ o }, L.make(o)), met = new Set<string>();
+  for (let i = 0; i < 500 && L.step(S, { goal: (g: string) => met.add(g) }); i++);
+  return { S, met };
+};
+
+describe("coding lessons: solutions tab", () => {
+  const coding = LESSONS.filter((l) => l.code);
+  it("has solutions for every task", () => {
+    expect(Object.keys(SOLUTIONS).sort()).toEqual(coding.map((l) => l.icon).sort());
+    for (const L of coding) expect(Object.keys(SOLUTIONS[L.icon]).sort(), L.icon).toEqual(Object.keys(L.tasks).sort());
+  });
+  it("offers only code that works, and mistakes that really fail", () => {
+    for (const L of coding) for (const [task, d] of Object.entries(SOLUTIONS[L.icon])) {
+      const free = task === "free" || L.icon === "build"; // their goals need the student's own level or ideas
+      for (const w of d.ways) {
+        const { S, met } = attempt(L, task, w.code, w.setup);
+        expect(S.p.ok && !S.b.error, `${L.icon} ${task} ${w.label}`).toBe(true);
+        if (!free) expect(met.size, `${L.icon} ${task} ${w.label}`).toBeGreaterThan(0);
+      }
+      const { S, met } = attempt(L, task, d.commonMistake.code, d.commonMistake.setup);
+      expect(!S.p.ok || !!S.b.error || S.b.ranRed || met.size === 0, `${L.icon} ${task} mistake`).toBe(true);
+    }
+  });
+});
+
 // How a student would meet every goal: options to set, buttons to press, then run to the end.
 type Move = { set?: Record<string, unknown>; press?: string[]; pick?: string[]; steps?: number; then?: (S: any) => void };
+const solve = (icon: string, task: string): Move => {
+  const w = SOLUTIONS[icon][task].ways[0];
+  return { set: { task, ...w.setup, src: w.code }, steps: 400 };
+};
 const WAYS: Record<string, Move[]> = {
   io: [{ steps: 20 }, { set: { job: "song" }, steps: 20 }],
   bits: [{ press: ["bit6", "bit0"] }, { press: ["bit7", "bit6", "bit5", "bit4", "bit3", "bit2", "bit1", "bit0"] }, { press: ["bit3", "bit2", "bit0"] }],
@@ -206,11 +245,17 @@ const WAYS: Record<string, Move[]> = {
   funcs: [{ set: { src: "def hop():\n    forward(3)\n    pick()\n    right()\n\nhop()\nhop()\nhop()" }, steps: 99 }, { set: { task: "side", src: "def side(n):\n    forward(n)\n    pick()\n    right()\n\nside(5)\nside(3)\nside(5)" }, steps: 99 }, { set: { task: "ret", src: "def double(n):\n    return n * 2\n\nprint(double(21))" }, steps: 99 }],
   debug: [{ set: { src: "for i in range(3):\n    forward()" }, steps: 99 }, { set: { task: "turn", src: "forward(2)\nright()\nforward()\npick()\nforward(2)" }, steps: 99 }, { set: { task: "off", src: "for i in range(5):\n    forward()\n    pick()\nforward()" }, steps: 99 }],
   build: [{ set: { task: "edge" }, pick: ["t11", "t12", "t13", "t21"], steps: 300 }],
+  car: [solve("car", "red"), solve("car", "detour"), solve("car", "switch")],
+  alarm: [solve("alarm", "belt"), solve("alarm", "porch"), solve("alarm", "weather")],
+  vacuum: [solve("vacuum", "hall"), solve("vacuum", "any"), solve("vacuum", "bedroom")],
+  lists: [solve("lists", "pack"), solve("lists", "gems"), solve("lists", "snacks")],
+  pattern: [solve("pattern", "stripe"), solve("pattern", "square"), solve("pattern", "cross")],
+  dice: [solve("dice", "roll"), solve("dice", "lucky"), solve("dice", "guess")],
 };
 
 describe("computer lab lessons", () => {
   it("covers all six topics", () => {
-    expect(LESSONS).toHaveLength(23);
+    expect(LESSONS).toHaveLength(29);
     expect([...new Set(LESSONS.map((l) => l.track))]).toEqual(["fun", "hw", "sw", "net", "ai", "code"]);
   });
 
